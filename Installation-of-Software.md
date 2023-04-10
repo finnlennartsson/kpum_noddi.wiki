@@ -6,17 +6,18 @@ Installed [WSLg](https://learn.microsoft.com/en-us/windows/wsl/) with Ubuntu 22.
 For more documentation, see issue https://github.com/finnlennartsson/kpum_noddi/issues/20
 
 ## Install conda in WSL
-We install miniconda3 (a lighter version of conda) to keep track of the analysis environment. 
+We install [miniconda3](https://docs.conda.io/en/latest/miniconda.html) (a lighter version of conda) to keep track of the analysis environment. 
 
 Have followed the instructions on https://dev.to/sfpear/miniconda-in-wsl-3642 to install miniconda3.
 
 On Finn's Laptop, installed into $HOME/Software/miniconda3  
 On KPUM Workstation, installed into $HOME/miniconda3
 
-We create a study-specific conda environment to use for this study
+We create a study-specific conda-environment to use for this study
 ```
-$ conda create --name kpum_wsl python=3.10
-$ conda activate kpum_wsl
+# In an WSL terminal, write
+conda create --name kpum_wsl python=3.10
+conda activate kpum_wsl
 ```
 For more documentation, see issue https://github.com/finnlennartsson/kpum_noddi/issues/22
 
@@ -40,18 +41,17 @@ Install [ANTs](https://github.com/ANTsX/ANTs) using conda
 conda activate kpum_wsl
 conda install -c aramislab ants
 ```
-
-
+### dcm2niix
+Install dcm2niix #10
 
 ### Python packages within `conda`
-Install [pydicom](https://pydicom.github.io/pydicom/dev/index.html#) following [suggestions for conda](https://anaconda.org/conda-forge/pydicom)
+[pydicom](https://pydicom.github.io/pydicom/dev/index.html#) following [suggestions for conda](https://anaconda.org/conda-forge/pydicom)  
 ```
-$ conda install -c conda-forge pydicom
+conda install -c conda-forge pydicom
 ```
-Install [glob2](https://github.com/miracle2k/python-glob2/) following [suggestions for conda](https://anaconda.org/conda-forge/glob2)
-
+[glob2](https://github.com/miracle2k/python-glob2/) following [suggestions for conda](https://anaconda.org/conda-forge/glob2)  
 ```
-$ conda install -c conda-forge glob2
+conda install -c conda-forge glob2
 ```
 
 ## Software installed outside of `conda`

@@ -42,9 +42,12 @@ conda activate kpum_wsl
 conda install -c aramislab ants
 ```
 ### dcm2niix
-Install dcm2niix #10
+Install [dcm2niix](https://github.com/rordenlab/dcm2niix) using conda  
+```
+conda install -c conda-forge dcm2niix
+```
 
-### Python packages within `conda`
+### Python packages within conda
 [pydicom](https://pydicom.github.io/pydicom/dev/index.html#) following [suggestions for conda](https://anaconda.org/conda-forge/pydicom)  
 ```
 conda install -c conda-forge pydicom
@@ -54,7 +57,7 @@ conda install -c conda-forge pydicom
 conda install -c conda-forge glob2
 ```
 
-## Software installed outside of `conda`
+## Software installed outside of conda
 
 ### FSL
 [FSL]() is installed locally (not in conda kpum_wsl)

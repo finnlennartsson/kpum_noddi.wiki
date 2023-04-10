@@ -24,17 +24,6 @@ For more documentation, see issue https://github.com/finnlennartsson/kpum_noddi/
 ## Software installed within conda
 Within the conda environment `kpum_wsl` we install this software
 
-### MRTrix3
-Installed [MRTrix3](mrtrix.org) following instructions for [MRtrix3 installation with (anaconda/)miniconda](https://www.mrtrix.org/download/linux-anaconda/)  
-```
-conda create --name kpum_wsl python=3.10
-conda activate kpum_wsl
-conda install -c mrtrix3 mrtrix3 
-conda update -c mrtrix3 mrtrix3
-```
-
-For more documentation, see issue https://github.com/finnlennartsson/kpum_noddi/issues/19
-
 ### ANTs
 Install [ANTs](https://github.com/ANTsX/ANTs) using conda
 ```
@@ -46,6 +35,27 @@ Install [dcm2niix](https://github.com/rordenlab/dcm2niix) using conda
 ```
 conda install -c conda-forge dcm2niix
 ```
+
+### Jupyter
+Installed [Jupyter](https://jupyter.org/) following instructions for [Jupyter installation with(anaconda/)miniconda](https://anaconda.org/anaconda/jupyter)  
+```
+conda activate kpum_wsl
+conda install -c anaconda jupyter
+```
+
+For more documentation, see issue https://github.com/finnlennartsson/kpum_noddi/issues/19
+
+### MRTrix3
+Installed [MRTrix3](mrtrix.org) following instructions for [MRtrix3 installation with (anaconda/)miniconda](https://www.mrtrix.org/download/linux-anaconda/)  
+```
+conda create --name kpum_wsl python=3.10
+conda activate kpum_wsl
+conda install -c mrtrix3 mrtrix3 
+conda update -c mrtrix3 mrtrix3
+```
+
+For more documentation, see issue https://github.com/finnlennartsson/kpum_noddi/issues/19
+
 
 ### Python packages installed within conda
 [pydicom](https://pydicom.github.io/pydicom/dev/index.html#) following [suggestions for conda](https://anaconda.org/conda-forge/pydicom)  

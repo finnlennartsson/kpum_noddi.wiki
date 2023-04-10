@@ -48,7 +48,6 @@ For more documentation, see issue https://github.com/finnlennartsson/kpum_noddi/
 ### MRTrix3
 Installed [MRTrix3](mrtrix.org) following instructions for [MRtrix3 installation with (anaconda/)miniconda](https://www.mrtrix.org/download/linux-anaconda/)  
 ```
-conda create --name kpum_wsl python=3.10
 conda activate kpum_wsl
 conda install -c mrtrix3 mrtrix3 
 conda update -c mrtrix3 mrtrix3

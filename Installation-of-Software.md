@@ -65,7 +65,10 @@ conda install -c conda-forge pydicom
 ```
 conda install -c conda-forge glob2
 ```
-
+[pandas](https://pandas.pydata.org/) following [suggestions for conda](https://anaconda.org/conda-forge/pandas) 
+```
+conda install -c conda-forge pandas
+```
 ## Software installed outside of conda
 
 ### FSL

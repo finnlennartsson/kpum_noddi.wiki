@@ -79,3 +79,19 @@ For more documentation, see issue https://github.com/finnlennartsson/kpum_noddi/
 ## Setup us Linux terminal environment
 ### ~/.bashrc
 ### ~/.bash_aliases
+```sh
+#!/bin/bash
+
+# File for setting aliases
+
+alias KPUM_NODDI='
+studydir=/mnt/s/Research/Projects/KPUM_NODDI/Data;
+conda activate kpum_wsl;
+FSLOUTPUTTYPE=NIFTI
+if [ -d $studydir ]; then
+        cd $studydir;
+else
+        echo "Could not find $studydir, instead go to $HOME";
+        cd $HOME;
+fi'
+```

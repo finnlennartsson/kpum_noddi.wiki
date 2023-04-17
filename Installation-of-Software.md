@@ -79,6 +79,7 @@ For more documentation, see issue https://github.com/finnlennartsson/kpum_noddi/
 ## Setup us Linux terminal environment
 ### ~/.bashrc
 
+```sh
 ###########################################################
 ### USER DEFINED BELOW HERE
 
@@ -98,7 +99,7 @@ export PATH="/home/finn/Software/mrtrix3/bin:$PATH"
 
 # dcm2niix - installed with conda
 # but should be installed system-wide
-
+```
 ### ~/.bash_aliases
 ```sh
 #!/bin/bash

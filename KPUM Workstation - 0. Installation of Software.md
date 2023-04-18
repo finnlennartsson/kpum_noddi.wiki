@@ -3,6 +3,9 @@ Decision to go for a Windows Subsystem for Linux-based for the analysis pipeline
 # Windows Subsystem for Linux
 Installed [WSLg](https://learn.microsoft.com/en-us/windows/wsl/) with Ubuntu 22.04 LTS on both Finn's Laptop (Windows 11 Pro) and on KPUM Workstation (Windows 10). 
 
+On the KPUM Workstation, the Linux  
+username is set to `radio`, i.e. same user name as in Windows. The password is the same as in Windows.
+
 For more documentation, see issue https://github.com/finnlennartsson/kpum_noddi/issues/20
 
 ## Install conda in WSL
@@ -77,7 +80,7 @@ Installed [MRTrix3](mrtrix.org) by building from source and following instructio
 ### USER DEFINED BELOW HERE
 
 # automatically mount external HD which is mounted on D:
-wsl.exe -u root -e mount -t drvfs D: /mnt/d > /dev/null 2>&1
+wsl.exe -u root -e mount -t drvfs E: /mnt/e > /dev/null 2>&1
 
 # ANTs - installed by building from source
 # See https://github.com/ANTsX/ANTs/wiki/Compiling-ANTs-on-Linux-and-Mac-OS

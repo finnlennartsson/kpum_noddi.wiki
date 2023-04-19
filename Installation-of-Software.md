@@ -24,12 +24,7 @@ For more documentation, see issue https://github.com/finnlennartsson/kpum_noddi/
 ## Software installed within conda
 Within the conda environment `kpum_wsl` we install this software
 
-### ANTs
-Install [ANTs](https://github.com/ANTsX/ANTs) using conda
-```
-conda activate kpum_wsl
-conda install -c aramislab ants
-```
+
 ### dcm2niix
 Install [dcm2niix](https://github.com/rordenlab/dcm2niix) using conda  
 ```
@@ -41,16 +36,6 @@ Installed [Jupyter](https://jupyter.org/) following instructions for [Jupyter in
 ```
 conda activate kpum_wsl
 conda install -c anaconda jupyter
-```
-
-For more documentation, see issue https://github.com/finnlennartsson/kpum_noddi/issues/19
-
-### MRTrix3
-Installed [MRTrix3](mrtrix.org) following instructions for [MRtrix3 installation with (anaconda/)miniconda](https://www.mrtrix.org/download/linux-anaconda/)  
-```
-conda activate kpum_wsl
-conda install -c mrtrix3 mrtrix3 
-conda update -c mrtrix3 mrtrix3
 ```
 
 For more documentation, see issue https://github.com/finnlennartsson/kpum_noddi/issues/19
@@ -71,10 +56,18 @@ conda install -c conda-forge pandas
 ```
 ## Software installed outside of conda
 
+### ANTs
+Installed [ANTs](https://github.com/ANTsX/ANTs) by building from source using [installation instructions on github](https://github.com/ANTsX/ANTs/wiki/Compiling-ANTs-on-Linux-and-Mac-OS).  
+Installation was done using [antsInstallExample](https://github.com/cookpa/antsInstallExample)  
+The binaries needs to be put into to `$PATH`. Done by adding this to `~/.bashrc`.
+
 ### FSL
 [FSL]() is installed locally (not in conda kpum_wsl)
 
 For more documentation, see issue https://github.com/finnlennartsson/kpum_noddi/issues/25
+
+### MRTrix3
+Installed [MRTrix3](mrtrix.org) by building from source and following instructions for [MRtrix3 installation](https://mrtrix.readthedocs.io/en/latest/installation/build_from_source.html)  
 
 ## Setup us Linux terminal environment
 ### ~/.bashrc

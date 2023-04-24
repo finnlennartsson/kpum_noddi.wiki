@@ -8,6 +8,12 @@ username is set to `radio`, i.e. same user name as in Windows. The password is t
 
 For more documentation, see issue https://github.com/finnlennartsson/kpum_noddi/issues/20
 
+## Use CUDA within WSL
+To make use of CUDA within WSL, follow [instructions from NVIDIA](https://developer.nvidia.com/cuda/wsl)   
+Ideally, the appropriate NVIDIA driver should be installed prior to installing the WSL, but seems to with the reverse order.
+More information on using CUDA within WSL are given at [Microsoft - gpu-cuda-in-wsl](https://learn.microsoft.com/en-us/windows/ai/directml/gpu-cuda-in-wsl) and [Ubuntu - gpu on ubuntu on wsl2](https://ubuntu.com/tutorials/enabling-gpu-acceleration-on-ubuntu-on-wsl2-with-the-nvidia-cuda-platform#2-install-the-appropriate-windows-vgpu-driver-for-wsl)
+
+
 ## Install conda in WSL
 We install [miniconda3](https://docs.conda.io/en/latest/miniconda.html) (a lighter version of conda) to keep track of the analysis environment. 
 

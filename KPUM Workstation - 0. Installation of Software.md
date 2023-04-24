@@ -58,6 +58,15 @@ For more documentation, see issue https://github.com/finnlennartsson/kpum_noddi/
 
 
 ### Python packages
+[AMICO](https://github.com/daducci/AMICO) is used for NODDI calculations and installed following [installation instructions](https://github.com/daducci/AMICO/wiki/Installation).  
+AMICO requires the Python-packages [DIPY](dipy.org) and the [SPArse Modeling Software (SPAMS)](http://thoth.inrialpes.fr/people/mairal/spams/).  
+We have already installed DIPY but not [SPAMS](http://thoth.inrialpes.fr/people/mairal/spams/) which is done following [installation instructions for Linux](http://thoth.inrialpes.fr/people/mairal/spams/downloads.html) making sure to install requirements
+```
+sudo apt-get -y install libblas-dev liblapack-dev gfortran
+pip install spams
+pip install dmri-amico -U
+```
+
 [dipy](https://dipy.org) following [suggestions for conda](https://dipy.org)  
 ```
 conda install -c conda-forge dipy
@@ -89,6 +98,7 @@ For more documentation, see issue https://github.com/finnlennartsson/kpum_noddi/
 
 ### MRTrix3
 Installed [MRTrix3](mrtrix.org) by building from source and following instructions for [building MRtrix3 from source](https://mrtrix.readthedocs.io/en/latest/installation/build_from_source.html)  
+
 
 ## Setup us Linux terminal environment
 ### ~/.bashrc

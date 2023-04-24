@@ -25,13 +25,23 @@ conda activate kpum_wsl
 For more documentation, see issue https://github.com/finnlennartsson/kpum_noddi/issues/22
 
 ## Software installed within conda
-Within the conda environment `kpum_wsl` we install this software
+Within the conda environment `kpum_wsl` we install this software.
+Remember to update package once installed!
+```
+conda update [package]
+```
 
 
 ### dcm2niix
 Install [dcm2niix](https://github.com/rordenlab/dcm2niix) using conda  
 ```
 conda install -c conda-forge dcm2niix
+```
+
+### FURY (NOTE - OPTIONAL for viusalization with DIPY)
+Install [fury](https://fury.gl/) using [conda](https://fury.gl/latest/installation.html)
+```
+conda install -c conda-forge fury
 ```
 
 ### Jupyter
@@ -45,10 +55,10 @@ For more documentation, see issue https://github.com/finnlennartsson/kpum_noddi/
 
 
 ### Python packages installed within conda
-[pydicom](https://pydicom.github.io/pydicom/dev/index.html#) following [suggestions for conda](https://anaconda.org/conda-forge/pydicom)  
+[dipy](https://dipy.org) following [suggestions for conda](https://dipy.org)  
 ```
-conda install -c conda-forge pydicom
-```
+conda install -c conda-forge dipy
+```y
 [glob2](https://github.com/miracle2k/python-glob2/) following [suggestions for conda](https://anaconda.org/conda-forge/glob2)  
 ```
 conda install -c conda-forge glob2
@@ -57,6 +67,11 @@ conda install -c conda-forge glob2
 ```
 conda install -c conda-forge pandas
 ```
+[pydicom](https://pydicom.github.io/pydicom/dev/index.html#) following [suggestions for conda](https://anaconda.org/conda-forge/pydicom)  
+```
+conda install -c conda-forge pydicom
+```
+
 ## Software installed outside of conda
 
 ### ANTs

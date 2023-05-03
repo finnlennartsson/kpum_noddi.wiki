@@ -1,6 +1,3 @@
-
-
-
 # File and Folder structure
 ## KPUM NODDI 
 The overall parent directory for this study is the `KPUM_NODDI` folder. This contains the study's folder for raw DICOMs are exported from the scanner and the 
@@ -62,17 +59,72 @@ When you are finished working all the notebooks (i.e. you should have "Closed an
  ![image](PICs/Preparation_and_Running_a_Notebook/Notebook_Quit_Jupyter.png)
 
 # dMRI pipeline
+The dMRI pipeline
 
-## 1. Re-organization and anonymization of DICOM data 
+## dMRI pipeline with Jupyter Notebooks
+A collection of Jupyter Notebooks are found in the subfolder `notebooks`. Run the Jupyter Notebooks by following the instructions above.
+
+### 1. Re-organization and anonymization of DICOM data 
 Done by notebook `dicomdir2sourcedata.ipynb`
 
-## 2. Conversion of DICOM into NIfTI 
+Start the `dicomdir2sourcedata.ipynb`
+![image](PICs/Running_dMRI_Notebooks/dicomdir2sourcedata0.png)
+![image](PICs/Running_dMRI_Notebooks/dicomdir2sourcedata.png)
+
+Fill in the "USER INPUT" section of the Notebook.  
+
+Start with the participant details (Study ID and Session ID), and then correspoinding the DICOM folders which can be found in folder `KPUM_NODDI/DICOM_KPUM_NODDI`.
+
+In this example we want to convert `009` and `MR1`.
+![image](PICs/Running_dMRI_Notebooks/dicomdir2sourcedata2.png)
+![image](PICs/Running_dMRI_Notebooks/dicomdir2sourcedata3.png)
+and fill in this information in the Jupyter Notebook
+![image](PICs/Running_dMRI_Notebooks/dicomdir2sourcedata4.png)  
+
+In this example we want to convert `037` and `MR1`.
+![image](PICs/Running_dMRI_Notebooks/dicomdir2sourcedata2b.png)
+![image](PICs/Running_dMRI_Notebooks/dicomdir2sourcedata3b.png)
+and fill in this information in the Jupyter Notebook
+![image](PICs/Running_dMRI_Notebooks/dicomdir2sourcedata4b.png)  
+
+Make sure that you put a "#" in front over everything that should not be active. In-activated code will be "green" in the Jupyter Notebook.  
+
+Now, run the Notebook.
+
+This will transfer the DICOM data into the sourcedata folder.  
+
+In the example of `009` and `MR1`
+![image](PICs/Running_dMRI_Notebooks/dicomdir2sourcedata5.png)
+![image](PICs/Running_dMRI_Notebooks/dicomdir2sourcedata6.png)
+
+In the example of `037` and `MR1`
+![image](PICs/Running_dMRI_Notebooks/dicomdir2sourcedata5b.png)
+![image](PICs/Running_dMRI_Notebooks/dicomdir2sourcedata6b.png)
+
+The booking keep tsv-file `sourcedata/Subject_Tracker_for_dicomdir2sourcedata.tsv` logs the conversions. The file can be inspected in Excel, or as here in Visual Code.
+![image](PICs/Running_dMRI_Notebooks/dicomdir2sourcedata7.png)
+
+### 2. Conversion of DICOM into NIfTI 
 Done by notebook `sourcedata2nifti.ipynb`
 
-## 3. QC of NIfTI data
+
+### 3. QC of NIfTI data
+Done by notebook `visualQC_nifti.ipynb`
+While doing QC of files, edit tsv-file in Excel. Save by using shorthand command "Ctrl+S".
+
+### 4. Running the dMRI pipeline
+Done by notebook `dmri_pipeline.ipynb`  
+
+## dMRI pipeline using shell scripts
+### 1. Re-organization and anonymization of DICOM data 
+Done with shell script `dicomdir2sourcedata.ipynb`
+
+### 2. Conversion of DICOM into NIfTI 
+Done by notebook `sourcedata2nifti.ipynb`
+
+### 3. QC of NIfTI data
 Done by notebook `visualQC_nifti.ipynb`
 While doing QC of files, edit tsv-file in Excel
 
-## 4. Running the dMRI pipeline
+### 4. Running the dMRI pipeline
 Done by notebook `dmri_pipeline.ipynb`
-

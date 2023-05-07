@@ -3,11 +3,15 @@
 The study started using the ORIG protocol. It is a clinical protocol with an additional dMRI sequence used for the KPUM_NODDI study. This is called DKI sequence uses 73 diffusion volumes in 3 shells (1b0, 24b1000 and 48b2000).
 ![image](PICs/MRI_Protocol/ORIG_protocol.png)
 ## NEW protocol
-From subject 035, the ORIG protocol was modified by adding 
-- a hi-res T2w sequence (MCRIB) 
-- 6 b0:s interspersed into the DKI sequence which 
-- b0:s with reversed gradient-polarity (dir-PA)
-This allows for sMRI analysis (including seqmenttion and anatomical parcellation), improved DTI/DKI estimation with more b0:s and distortion correction using FSL's TOPUP + EDDY techniques.
+From participant with subject ID=035, the ORIG protocol was modified by adding 
+- a hi-res T2w sequence ("MCRIB") 
+- 6 b0 volumes interspersed into the DKI sequence 
+- adding a short sequence with 2 b0 volumes with reversed gradient-polarity (dir-PA)  
+
+The NEW protocol allows for 
+- sMRI analysis (including seqmenttion and anatomical parcellation)
+- improved and more robust DTI/DKI/NODDI estimations thanks to more b0s spread in time (more robust to motion) 
+- distortion correction using FSL's TOPUP + EDDY techniques
  
 HERE PIC OF NEW MRI PROTOCOL 
 
@@ -26,8 +30,6 @@ Raw DICOM images are exported from the scanner and saved as subfodlers in the `D
 - `DateMRI = date of MR-scan (format YYYYMMDD)`  
 
 HERE PIC OF SUBFOLDERS
-
-An overview of the procedure is given this image ![image](PICs/Data_Pipeline/DICOM_from_scanner_to_external_HD.png)  
 
 The `DICOM_KPUM_NODDI` folder harboring all the study raw DICOM images is located on the `external HD`.
 
@@ -49,7 +51,30 @@ KPUM_NODDI/Data
 
 All the processing of the data will been done in this "studydir" and is located on the `external HD`.
 
-# dMRI pipeline
+
+# Data Pipeline
+
+## dMRI Pipeline overview
+
+![image](PICs/Data_Pipeline/Processing_Pipeline_-_Flowchart.png)
+
+For data acquired with the ORIG protocol, the pipeline follows standard steps for preprocessing neonatal dMRI data and DTI/DKI/NODDI-parameter estimation using up-to-date procedures.
+
+For data acquired with the NEW protocol, image distortion correction is included in the preprocessing and anatomically constrained CSD-probablistic white-matter fibre tractography is performed. 
+
+An overview of the dMRI pipeline is given in the 1-5 (6-10) below: 
+- ORIG/NEW protocol: steps include
+1. Preparation of dMRI pipeline
+2. dMRI data preprocessing  
+(NOTE - NEW protocol includes FSL's TOPUP image distortion correction) 
+3. Parameter estimation (DTI/DKI/NODDI)
+4. Registration
+
+- NEW protocol: also includes
+5. Whole-brain probablistic CSD-tractography 
+
+## Pipeline in detail
+## dMRI pipeline
 Data is organised with inspiration/accordning to the FSL eddy-pipeline in the [3rd dHCP data release](https://biomedia.github.io/dHCP-release-notes/structure.html#diffusion-eddy-pipeline).
 
 E.g. in the case of session MR1 of 010
@@ -65,35 +90,6 @@ derivatives/dMRI_op
 ```
 ![image](PICs/Data_Pipeline/derivatives_sID_ssID_org.png)
 
-
-
-
-## Pipeline overview
-
-![image](PICs/Data_Pipeline/Processing_Pipeline_-_Flowchart.png)
-
-
-For data acquired with the ORIG protocol, the pipeline follows standard steps for preprocessing neonatal dMRI data and DTI/DKI/NODDI-parameter estimation using up-to-date procedures.
-
-For data acquired with the NEW protocol, image distortion correction is included in the preprocessing and anatomically constrained CSD-probablistic white-matter fibre tractography is performed. 
-
-An overview of the dMRI pipeline is given in the 1-5 (6-10) below: 
-- ORIG/NEW protocol: steps include
-1. Preparation of dMRI pipeline
-2. dMRI data preprocessing  
-(NOTE - NEW protocol includes FSL's TOPUP image distortion correction) 
-3. Calculation of DTI and DKI parameters
-4. Calculation of NODDI parameters
-5. Registration
-
-- NEW protocol: steps also include
-6. Calculation of CSD response function
-7. (Calculation of group-average of response function = when study is closed) 
-8. Fitting the CSD model
-9. Tractography
-10. Generation of structural connectome
-
-## Pipeline in detail
 ### Preparation of dMRI pipeline
 This steps includes copying data from the `nifti` folder into `derivatives` folder.  
 

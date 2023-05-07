@@ -70,6 +70,9 @@ derivatives/dMRI_op
 
 ## Pipeline overview
 
+![image](PICs/Data_Pipeline/Processing_Pipeline_-_Flowchart.png)
+
+
 For data acquired with the ORIG protocol, the pipeline follows standard steps for preprocessing neonatal dMRI data and DTI/DKI/NODDI-parameter estimation using up-to-date procedures.
 
 For data acquired with the NEW protocol, image distortion correction is included in the preprocessing and anatomically constrained CSD-probablistic white-matter fibre tractography is performed. 

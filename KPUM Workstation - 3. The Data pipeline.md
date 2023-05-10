@@ -11,14 +11,14 @@ The whole data pipeline is summarized in the figure below.
 Central to this study is the organization of the data. 
 
 The overall parent directory for this study is the `KPUM_NODDI` folder containing: 
-1. DICOM directory `DICOM_KPUM_NODDI`
-2. Study directory `Data`
+1. DICOM directory `KPUM_NODDI/DICOM_KPUM_NODDI`
+2. Study directory `KPUM_NODDI/Data`
 
 ### The DICOM directory 
 It is located in `KPUM_NODDI/DICOM_KPUM_NODDI` and contains:  
-    - the rawdata DICOM data located in subfolders
+    - the rawdata DICOM data located in subfolders  
     HERE PIC OF FOLDER  
-    - the pseudo-anonymized DICOM data located in the subfolder `sourcedata`  
+    - the pseudo-anonymized DICOM data located in the subfolder `sourcedata`    
     HERE PIC OF FOLDER  
     
 The `DICOM_KPUM_NODDI` folder harboring all the study's DICOM images, both raw DICOM data and re-organized, pseudo-anonymized DICOM data, is located on the `external HD`.
@@ -44,8 +44,11 @@ or visualised in the file manager:
 # 1. Conversion of DICOM data into NIfTI data
 This is done in 3 steps (A to C):
 ### A. Exportation of DICOM data from the MRI acquisition:  
-INPUT: Exportation of DICOMs from MR-console (or from SECTRA-PACS)  
-OUTPUT: `KPUM_NODDI/DICOM_KPUM_NODDI/sID_ssID_number_DateMRI`
+INPUT: 
+- Exportation of DICOMs from MR-console (or from SECTRA-PACS)    
+
+OUTPUT:   
+- DICOM images in `KPUM_NODDI/DICOM_KPUM_NODDI/sID_ssID_number_DateMRI`  
 
 The raw DICOM data is exported from the MR-scanner/console to the DICOM directoy `KPUM_NODDI/DICOM_KPUM_NODDI` on the `external HD`. 
 
@@ -58,26 +61,37 @@ Each subject's session data is saved in subfolders with name `sID_ssID_number_Da
 HERE PIC OF SUBFOLDERS
 
 ### B. Re-organization and pseudo-anonymization of DICOM data 
-INPUT: `KPUM_NODDI/DICOM_KPUM_NODDI/sID_ssID_number_DateMRI`  
-OUTPUT: `KPUM_NODDI/DICOM_KPUM_NODDI/ses-sID/ses-ssID`
+INPUT: 
+- DICOM images in `KPUM_NODDI/DICOM_KPUM_NODDI/sID_ssID_number_DateMRI` 
+
+OUTPUT:  
+- Re-organized and pseudo-anonymized DICOM images in `KPUM_NODDI/DICOM_KPUM_NODDI/ses-sID/ses-ssID`
 
 The folder and file organization and naming of the raw DICOM data in `KPUM_NODDI/DICOM_KPUM_NODDI/sID_ssID_number_DateMRI` is typically not "human readable". 
 
-In the 2nd step (B), the raw DICOM data is re-organized and psuedo-anonymized so that the folder and file organization and naming becomes "human readable". They are then saved in subfolder `KPUM_NODDI/DICOM_KPUM_NODDI/ses-sID/ses-ssID`
+In this step, the raw DICOM data is re-organized and psuedo-anonymized so that the folder and file organization and naming becomes "human readable". They are then saved in subfolder `KPUM_NODDI/DICOM_KPUM_NODDI/ses-sID/ses-ssID`
 
 HERE PIC OF SUBFOLDERS
 
 ### C. Conversion of DICOM data into NIfTI data
-INPUT: `KPUM_NODDI/DICOM_KPUM_NODDI/sourcedata/sub-sID/ses-ssID`  
-OUTPUT: `KPUM_NODDI/Data/nifti/sub-sI/ses-ssID`
+INPUT:  
+- Re-organized and pseudo-anonymized DICOM images in `KPUM_NODDI/DICOM_KPUM_NODDI/sourcedata/sub-sID/ses-ssID`  
+
+OUTPUT:  
+- NIfTI images `KPUM_NODDI/Data/nifti/sub-sID/ses-ssID`
 
 The conversion of the subject's re-organized and pseudo-anonymized session DICOM data in `KPUM_NODDI/DICOM_KPUM_NODDI/sourcedata/sub-sID/ses-ssID` is done by matching the DICOM series that should be converted into specific NIfTI files. In cases when multiple DICOM series exists, e.g. re-runs, then the best DICOM series is chosen. If no DICOM series exist or is good enough, the entry is left "blank".   
+
+This results in a BIDS-like organization and naming of the NIfTI data in `KPUM_NODDI/Data/nifti/sub-sID/ses-ssID` 
 
 HERE EXAMPLE
 
 # 2. Visual Quality Control (QC) of NIfTI data
-INPUT: `nifti/sub-sI/ses-ssID`  
-OUTPUT: The QC book-keeping file `nifti/sub-sI/ses-ssID/session_QC.tsv`
+INPUT: 
+- NIfTI images in `nifti/sub-sID/ses-ssID`    
+
+OUTPUT: 
+- QC book-keeping file `nifti/sub-sID/ses-ssID/session_QC.tsv`
 
 The final step for the image data, before entering the dMRI analysis pipeline, is a visual quality control (QC). The reason is to spot datasets with large image artifacts or motion-corruption and which should not be used for the dMRI analysis pipeline. The QC also notes which dMRI b0-vols that should be used as PE-revPE pairs for the fieldmap.
 
@@ -149,11 +163,31 @@ INPUT:
 - dMRI files in `derivatives/dMRI_op{OR}np/sub-sID/ses-ssID/dwi`
 
 OUTPUT: 
-- Diffusion tensor and tensor parametric maps in `derivatives/dMRI_op{OR}np/sub-sID/ses-ssID/dti`
+- Diffusion tensor and tensor parametric maps in `derivatives/dMRI_op{OR}np/sub-sID/ses-ssID/dti`  
+- The generated files in the `dti` folder are:  
+sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_AD.nii = axial diffusivity  
+sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_DT.nii = diffusion tensor
+sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_FA.nii = fractional anisotropy 
+sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_MD.nii = mean diffusivity
+sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_RD.nii = radial diffusivity
+sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_RGB.nii = color-coded FA-map
+sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_Trace.nii = Trace (3 x MD)
 
-Diffusion tensor fitting and tensor parametric maps are calculated using the b0 and b1000 data (i.e. omitting higher shell b2000). This is done using MRtrix3 dwi2`tensor2metric`
+This is done using [MRtrix3](mrtix.org)'s command `dwi2tensor` followed by the command `tensor2metric`. Diffusion tensor fitting and tensor parametric maps are calculated using the b0 and b1000 data only (i.e. omitting higher shell b2000 data). 
 
-HERE PIC EXAMPLES
+In the example of subject 035 and session MR1 we get:
+```
+sub-035/ses-MR1/dwi/dti
+├── sub-035_ses-MR1_dir-AP_desc-preproc-inorm_dwi_AD.nii
+├── sub-035_ses-MR1_dir-AP_desc-preproc-inorm_dwi_DT.nii
+├── sub-035_ses-MR1_dir-AP_desc-preproc-inorm_dwi_FA.nii
+├── sub-035_ses-MR1_dir-AP_desc-preproc-inorm_dwi_MD.nii
+├── sub-035_ses-MR1_dir-AP_desc-preproc-inorm_dwi_RD.nii
+├── sub-035_ses-MR1_dir-AP_desc-preproc-inorm_dwi_RGB.nii
+└── sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_Trace.nii
+```
+and in the file manager
+
 
 ## 3b. DKI estimation
 
@@ -162,8 +196,50 @@ INPUT:
 
 OUTPUT: 
 - Diffusion kurtosis and kurtosis (and tensor) parametric maps in `derivatives/dMRI_op{OR}np/sub-sID/ses-ssID/dki`
+- The generated files in the `dki` folder are:  
+sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_ad.nii = axial diffusivity  
+sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_ak.nii = axial kurtosis  
+sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_dk.nii = diffusion kurtosis  
+sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_dt.nii = diffusion tensor  
+sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_eval.nii = tensor eigenvalues  
+sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_evec.nii = tensor eigenvectors  
+sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_fa.nii = fractional anistropy  
+sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_ga.nii = geometrical anisotropy  
+sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_md.nii = mean diffusivity  
+sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_mk.nii = mean kurtosis  
+sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_mode.nii = ??  
+sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_rd.nii = radial diffusivity  
+sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_rgb.nii = color-coded FA-map  
+sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_rk.nii = radial kurtosis  
+sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_trace.nii = Trace image  
 
-HERE PIC EXAMPLES
+This is performed using [DIPY](dipy.org)'s command `dipy_fit_dki`. 
+
+The kurtosis paramater maps are `_ak.nii`, `_rk.nii`, `_mk.nii`. 
+
+For DTI calculations, output in the `dti` (i.e. 3a. DTI estimation) should be used. 
+
+In the example of subject 035 and session MR1 we get:
+```sh
+sub-035/ses-MR1/dwi/dki
+├── sub-035_ses-MR1_dir-AP_desc-preproc-inorm_dwi_ad.nii
+├── sub-035_ses-MR1_dir-AP_desc-preproc-inorm_dwi_ak.nii
+├── sub-035_ses-MR1_dir-AP_desc-preproc-inorm_dwi_dk.nii
+├── sub-035_ses-MR1_dir-AP_desc-preproc-inorm_dwi_dt.nii
+├── sub-035_ses-MR1_dir-AP_desc-preproc-inorm_dwi_eval.nii
+├── sub-035_ses-MR1_dir-AP_desc-preproc-inorm_dwi_evec.nii
+├── sub-035_ses-MR1_dir-AP_desc-preproc-inorm_dwi_fa.nii
+├── sub-035_ses-MR1_dir-AP_desc-preproc-inorm_dwi_ga.nii
+├── sub-035_ses-MR1_dir-AP_desc-preproc-inorm_dwi_md.nii
+├── sub-035_ses-MR1_dir-AP_desc-preproc-inorm_dwi_mk.nii
+├── sub-035_ses-MR1_dir-AP_desc-preproc-inorm_dwi_mode.nii
+├── sub-035_ses-MR1_dir-AP_desc-preproc-inorm_dwi_rd.nii
+├── sub-035_ses-MR1_dir-AP_desc-preproc-inorm_dwi_rgb.nii
+├── sub-035_ses-MR1_dir-AP_desc-preproc-inorm_dwi_rk.nii
+└── sub-035_ses-MR1_dir-AP_desc-preproc-inorm_dwi_trace.nii
+```
+and in the file manager
+HERE EXAMPLE
 
 ## 3c. NODDI estimation
 INPUT: 
@@ -171,6 +247,8 @@ INPUT:
 
 OUTPUT: 
 - Diffusion kurtosis and kurtosis (and tensor) parametric maps in `derivatives/dMRI_op{OR}np/sub-sID/ses-ssID/noddi`
+
+Estimation of
 
 
 HERE PIC EXAMPLES

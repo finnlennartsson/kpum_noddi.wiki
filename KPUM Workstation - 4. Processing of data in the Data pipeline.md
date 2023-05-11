@@ -160,11 +160,11 @@ Implemented in notebook `visualQC_nifti.ipynb`
 ![image](PICs/Data_Pipeline/ipynb_visualQC.png)
 
 3. Now, run the Notebook.  
+This routine will first create a `session_QC.tsv`-file, then in sequence launch MRview to inspect these image files. While doing QC of image files, edit the `session_QC.tsv`-file in Excel and save frequently by using shorthand command "Ctrl+S".
 
-This routine will first create a `session_QC.tsv`-file, in a sequence launch MRview to inspect this images. While doing QC of files, edit tsv-file in Excel. Save by using shorthand command "Ctrl+S".
+In the following example we will do QC of subject `035` and session `MR1`.
 
-In the example of `035` and `MR1`
-Fill in "035" and "MR1" 
+Start by filling in "035" and "MR1" in the USER INPUT 
 ![image](PICs/Data_Pipeline/ipynb_visualQC0.png)
 and run the notebook.
 
@@ -201,26 +201,31 @@ Enter "1" in column "qc_pass_fail"
 ![image](PICs/Data_Pipeline/ipynb_visualQC7.png)
 Quit MRview
 
-This launches in turn `4 anat/sub-035_ses-MR1_acq-tra_T2w.nii`, `5 anat/sub-035_ses-MR1_FLAIR.nii` and `6 anat/sub-035_ses-MR1_acq-t2star_T2starw.nii` which are all of good quality and are marked as "1" in "qc_pass_fail"
+This launches in turn `anat/sub-035_ses-MR1_acq-tra_T2w.nii`, `anat/sub-035_ses-MR1_FLAIR.nii` and `anat/sub-035_ses-MR1_acq-t2star_T2starw.nii` which are all of good quality and are marked as "1" in "qc_pass_fail"
 ![image](PICs/Data_Pipeline/ipynb_visualQC8.png)
 
-Thereafter, `7 anat/sub-035_ses-MR1_acq-swi_T2starw.nii` followed by `8 anat/sub-035_ses-MR1_acq-swi_rec-mnip_T2starw.nii` are launched in MRview. 
+Thereafter, `anat/sub-035_ses-MR1_acq-swi_T2starw.nii` followed by `anat/sub-035_ses-MR1_acq-swi_rec-mnip_T2starw.nii` are launched in MRview. 
 ![image](PICs/Data_Pipeline/ipynb_visualQC9.png)
 ![image](PICs/Data_Pipeline/ipynb_visualQC10.png)
 Both these "SWI", as with the "SWI" for any other subject in the study are prone to susceptibility artifacts and are all marked as "0" in "qc_pass_fail"
 ![image](PICs/Data_Pipeline/ipynb_visualQC11.png)
 
-Next, comes the `DKI dir-AP` data `9 dwi/sub-035_ses-MR1_dir-AP_dwi.nii`. 
+Next, comes the "DKI dir-AP" data `dwi/sub-035_ses-MR1_dir-AP_dwi.nii`. 
 ![image](PICs/Data_Pipeline/ipynb_visualQC12.png)
 The info in the notebook now says 
 ```
 9 dwi/sub-035_ses-MR1_dir-AP_dwi.nii
 b-values 0 1000 2000 with dMRI-volumes 7 24 48
+```
+This states that we have in an DKI aquisition with 7b0, 24b1000 and 48b2000 (i.e. NEW protocol with a total of 79-direction = good check that the DKI is correct). 
+
+The output in the notebook furhter states that we will start to inspect the b0 volumes, and writes out there volume indices:```
+```
 Inspecting shell with b-value=0
 b0 have this volume indices
 0,14,25,39,50,64,76
 ```
-This states that we have in an DKI aquisition with 7b0, 24b1000 and 48b2000 (i.e. NEW protocol with a total of 79-direction = good check that the DKI is correct). We will start to inspect the b0 volumes, which are launched in MRview. Go through these volumes by stepping with "arrow >"
+We will start to inspect these b0 volumes, which are launched in MRview. Go through these volumes by stepping with "arrow >"  
 ![image](PICs/Data_Pipeline/visualQC_b0_0000.png)
 ![image](PICs/Data_Pipeline/visualQC_b0_0001.png)
 ![image](PICs/Data_Pipeline/visualQC_b0_0003.png)
@@ -228,7 +233,6 @@ This states that we have in an DKI aquisition with 7b0, 24b1000 and 48b2000 (i.e
 ![image](PICs/Data_Pipeline/visualQC_b0_0005.png)
 ![image](PICs/Data_Pipeline/visualQC_b0_0006.png)
 ![image](PICs/Data_Pipeline/visualQC_b0_0007.png)
-
 Pick the first b0 volume that is free from artifacts. In this case, the very first b0 volume is good. This b0 volume has the index 0 (remember they have volume indices 0,14,25,39,50,64,76). Close the MRview.
 
 Next, the notebook tells us `Inspecting shell with b-value=1000` and launches all the b1000 volumes are in MRview. 
@@ -244,13 +248,13 @@ Inspect these by stepping through the volumes as with the b0 ("arrow >") and loo
 Now, when you are done with inspecting b0, b1000 and b2000 of DKI dir-AP, put your results in the `session_QC.tsv`-file.
 
 ![image](PICs/Data_Pipeline/ipynb_visualQC16.png)   
-In this case, the `DKI dir-AP` data were overall of good quality. Therefore, put "1" into "qc_pass_fail". 
+In this case, the "DKI dir-AP" data were overall of good quality. Therefore, put "1" into "qc_pass_fail". 
 
-In this case, and for all cases in KPUM_NODDI , we will only have 1 `DKI dir-AP` in `nifti` but we still need to mark "1" in the column "dMRI_DKI". This states that we will use this series as our `DKI dir-AP` series in our further processing.
+In this case, and for all cases in KPUM_NODDI , we will only have 1 "DKI dir-AP" in `nifti` but we still need to mark "1" in the column "dMRI_DKI". This states that we will use this series as our "DKI dir-AP" series in our further processing.
 
 The last thing to do is to enter the best b0-volume you chose and enter it index into column "dMRI_vol_for_b0AP" (column 8). In this case, we enter "0" here as we thought we shall use the very first b0 volume (picking it out from the b0 volume indices **0**,14,25,39,50,64,76). Had the 2nd b0 been the best you should enter 14 here (picking it out from the b0 volume indices 0,**14**,25,39,50,64,76). Had the 4th b0 been the best you should enter 39 here (picking it out from the b0 volume indices 0,14,25,**39**,50,64,76). 
 
-The final image to inspect is, as the notebook tells us,`10 fmap/sub-035_ses-MR1_dir-PA_epi.nii`. This is the `DKI dir-PA` (only in NEW protocol) which is a series with 2b0 followed by 1b1000. We are only interested in finding a matching b0 for the one we picked out from `DKI dir-AP`. The images are launched in MRview. The volumes can be viewed by stepping through with "arrow >"
+The final image to inspect is, as the notebook tells us,`fmap/sub-035_ses-MR1_dir-PA_epi.nii`. This is the "DKI dir-PA" that we only have in the NEW protocol and which is an acquisition with 2 b0:s followed by 1 b1000. However, we are only interested in the b0:s and to find a matching b0 for the one we picked out from "DKI dir-AP". The images are launched in MRview. The volumes can be viewed by stepping through with "arrow >"
 
 ![image](PICs/Data_Pipeline/visualQC_b0PA_0000.png)
 ![image](PICs/Data_Pipeline/visualQC_b0PA_0001.png)
@@ -262,7 +266,6 @@ Now, when you are done with inspecting b0, b1000 and b2000 of DKI dir-AP, put yo
 
 ![image](PICs/Data_Pipeline/ipynb_visualQC17.png)   
 So we enter "1" in "qc_pass_fail" and "1" in "dMRI_vol_for_b0PA" (column 9). 
-
 
 After closing this final image in MRview, the notebook says `End of script` and we are done! 
 
@@ -326,11 +329,11 @@ $ bash code/kpum_noddi/shell/dmri_pipeline.sh 035 MR1 -derivatives derivatives/d
 
 If we want to change the parallell diffusivity parameter for the NODDI calculation from the default 1.7e-3, we can do this the optional argument `-dPar`.
 
-E.g. running the dmri pipeline for subject 035 and session MR1 using the ORIG protocol and dPar=1.8e-3, we have to run the script as 
+E.g. running the dmri pipeline for subject 035 and session MR1 using the ORIG protocol and dPar=0.0018, we have to run the script as 
 ```sh
 $ bash code/kpum_noddi/shell/dmri_pipeline.sh 035 MR1 -derivatives derivatives/dMRI_op -dPar 0.0018
 ```
 or for the same subject and session but using dPar=0.0020 and the NEW protocol, we have to run the script as 
 ```sh
-$ bash code/kpum_noddi/shell/dmri_pipeline.sh 035 MR1 -derivatives derivatives/dMRI_np -protocol NEW -dPar 0.0018
+$ bash code/kpum_noddi/shell/dmri_pipeline.sh 035 MR1 -derivatives derivatives/dMRI_np -protocol NEW -dPar 0.0020
 ```

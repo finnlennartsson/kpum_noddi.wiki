@@ -58,10 +58,10 @@ It can also by shutdown from "Running" tab by using the "Shutdown" bottom
 When you are finished working all the notebooks (i.e. you should have "Closed and halted" all the notebooks). You have to shutdown the Jupyter Notebook. This is done by pressing "Quit" in the jupyter tab.
  ![image](PICs/Preparation_and_Running_a_Notebook/Notebook_Quit_Jupyter.png)
 
-# dMRI pipeline
+# Data pipeline
 The dMRI pipeline
 
-## dMRI pipeline with Jupyter Notebooks
+## Data pipeline with Jupyter Notebooks
 A collection of Jupyter Notebooks are found in the subfolder `notebooks`. Run the Jupyter Notebooks by following the instructions above.
 
 ### 1. Re-organization and anonymization of DICOM data 
@@ -110,21 +110,8 @@ Done by notebook `sourcedata2nifti.ipynb`
 
 ### 3. QC of NIfTI data
 Done by notebook `visualQC_nifti.ipynb`
+
 While doing QC of files, edit tsv-file in Excel. Save by using shorthand command "Ctrl+S".
 
 ### 4. Running the dMRI pipeline
-Done by notebook `dmri_pipeline.ipynb`  
-
-## dMRI pipeline using shell scripts
-### 1. Re-organization and anonymization of DICOM data 
-Done with shell script `dicomdir2sourcedata.ipynb`
-
-### 2. Conversion of DICOM into NIfTI 
-Done by notebook `sourcedata2nifti.ipynb`
-
-### 3. QC of NIfTI data
-Done by notebook `visualQC_nifti.ipynb`
-While doing QC of files, edit tsv-file in Excel
-
-### 4. Running the dMRI pipeline
-Done by notebook `dmri_pipeline.ipynb`
+Done by running shell script `dmri_pipeline.sh`

@@ -149,29 +149,79 @@ INPUT:
 - Relevant input data from `derivatives/dMRI_op{OR}np/sub-sID/ses-ssID/dwi` 
 
 OUTPUT:  
-- Preprocessed and b0-intensity normalised dMRI data in `derivatives/dMRI_op{OR}np/sub-sID/ses-ssID/dwi`
 - Data from all preprocessing steps in `derivatives/dMRI_op{OR}np/sub-sID/ses-ssID/dwi/preproc` 
+- Output files are saved in `derivatives/dMRI_op{OR}np/sub-sID/ses-ssID/dwi` and include:  
+
+- Preprocessed and b0-intensity normalised dwi data (tagged in the filename with `_desc-preproc-inorm_`):  
+in BIDS-style .nii-format:   
+sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi.bval  
+sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi.bvec  
+sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi.json  
+sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi.nii  
+and in MRtrix's .mif-format  
+sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi.mif
+
+- Brain mask
+in BIDS-style .nii-format:   
+sub-sID_ses-ssID_space-dwi_mask.json  
+sub-sID_ses-ssID_space-dwi_mask.nii  
+and in MRtrix's .mif-format  
+sub-sID_ses-ssID_space-dwi_mask.mif
+
+- Mean b0, b1000 and b2000 images   
+sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_meanb0.mif  
+sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_meanb1000.mif  
+sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_meanb2000.mif  
+which are also skull-stripped  
+sub-sID_ses-ssID_dir-AP_desc-preproc-inorm-brain_meanb0.mif    
+sub-sID_ses-ssID_dir-AP_desc-preproc-inorm-brain_meanb1000.mif  
+sub-sID_ses-ssID_dir-AP_desc-preproc-inorm-brain_meanb2000.mif  
+
 
 Preprocessing is performed in the `dwi/prepoc` subfolder [following standard procedures adviced in MRtrix3](https://mrtrix.readthedocs.io/en/latest/). 
 
 NOTE - The final step is a b0-intensity correction. This can be done on a group-level for the NEW protocol pipeline when the study is closed.  
 
-HERE PIC EXAMPLES
+```sh
+dwi/
+├── logs
+├── orig
+├── preproc
+├── sub-035_ses-MR1_dir-AP_desc-preproc-inorm-brain_meanb0.mif
+├── sub-035_ses-MR1_dir-AP_desc-preproc-inorm-brain_meanb1000.mif
+├── sub-035_ses-MR1_dir-AP_desc-preproc-inorm-brain_meanb2000.mif
+├── sub-035_ses-MR1_dir-AP_desc-preproc-inorm_dwi.bval
+├── sub-035_ses-MR1_dir-AP_desc-preproc-inorm_dwi.bvec
+├── sub-035_ses-MR1_dir-AP_desc-preproc-inorm_dwi.json
+├── sub-035_ses-MR1_dir-AP_desc-preproc-inorm_dwi.mif
+├── sub-035_ses-MR1_dir-AP_desc-preproc-inorm_dwi.nii
+├── sub-035_ses-MR1_dir-AP_desc-preproc-inorm_dwi.scheme
+├── sub-035_ses-MR1_dir-AP_desc-preproc-inorm_meanb0.mif
+├── sub-035_ses-MR1_dir-AP_desc-preproc-inorm_meanb1000.mif
+├── sub-035_ses-MR1_dir-AP_desc-preproc-inorm_meanb2000.mif
+├── sub-035_ses-MR1_dir-AP_desc-preproc_dwi.mif
+├── sub-035_ses-MR1_space-dwi_mask.json
+├── sub-035_ses-MR1_space-dwi_mask.mif
+└── sub-035_ses-MR1_space-dwi_mask.nii
+```
+and in the file manager
+![image](PICs/Data_Pipeline/dmri_preprocess.png)
+
 
 ## 3a. DTI estimation
 INPUT: 
 - dMRI files in `derivatives/dMRI_op{OR}np/sub-sID/ses-ssID/dwi`
 
 OUTPUT: 
-- Diffusion tensor and tensor parametric maps in `derivatives/dMRI_op{OR}np/sub-sID/ses-ssID/dti`  
+- Diffusion tensor and tensor parametric maps in `derivatives/dMRI_op{OR}np/sub-sID/ses-ssID/dwi/dti`  
 - The generated files in the `dti` folder are:  
 sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_AD.nii = axial diffusivity  
-sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_DT.nii = diffusion tensor
-sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_FA.nii = fractional anisotropy 
-sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_MD.nii = mean diffusivity
-sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_RD.nii = radial diffusivity
-sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_RGB.nii = color-coded FA-map
-sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_Trace.nii = Trace (3 x MD)
+sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_DT.nii = diffusion tensor  
+sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_FA.nii = fractional anisotropy   
+sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_MD.nii = mean diffusivity  
+sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_RD.nii = radial diffusivity  
+sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_RGB.nii = color-coded FA-map  
+sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_Trace.nii = Trace (3 x MD)  
 
 This is done using [MRtrix3](mrtix.org)'s command `dwi2tensor` followed by the command `tensor2metric`. Diffusion tensor fitting and tensor parametric maps are calculated using the b0 and b1000 data only (i.e. omitting higher shell b2000 data). 
 
@@ -187,6 +237,7 @@ sub-035/ses-MR1/dwi/dti
 └── sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_Trace.nii
 ```
 and in the file manager
+![image](PICs/Data_Pipeline/dti.png)
 
 
 ## 3b. DKI estimation
@@ -195,7 +246,7 @@ INPUT:
 - dMRI files in `derivatives/dMRI_op{OR}np/sub-sID/ses-ssID/dwi`
 
 OUTPUT: 
-- Diffusion kurtosis and kurtosis (and tensor) parametric maps in `derivatives/dMRI_op{OR}np/sub-sID/ses-ssID/dki`
+- Diffusion kurtosis and kurtosis (and tensor) parametric maps in `derivatives/dMRI_op{OR}np/sub-sID/ses-ssID/dwi/dki`
 - The generated files in the `dki` folder are:  
 sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_ad.nii = axial diffusivity  
 sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_ak.nii = axial kurtosis  
@@ -213,11 +264,11 @@ sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_rgb.nii = color-coded FA-map
 sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_rk.nii = radial kurtosis  
 sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_trace.nii = Trace image  
 
-This is performed using [DIPY](dipy.org)'s command `dipy_fit_dki`. 
-
 The kurtosis paramater maps are `_ak.nii`, `_rk.nii`, `_mk.nii`. 
 
-For DTI calculations, output in the `dti` (i.e. 3a. DTI estimation) should be used. 
+DKI model fitting and parameter estimation is done using [DIPY](dipy.org), specifically DIPY's command `dipy_fit_dki`. 
+
+For DTI calculations, output in the `dti` (i.e. 3a. DTI estimation) should be used for reasons discussion above.
 
 In the example of subject 035 and session MR1 we get:
 ```sh
@@ -239,25 +290,52 @@ sub-035/ses-MR1/dwi/dki
 └── sub-035_ses-MR1_dir-AP_desc-preproc-inorm_dwi_trace.nii
 ```
 and in the file manager
-HERE EXAMPLE
+![image](PICs/Data_Pipeline/dki.png)
 
 ## 3c. NODDI estimation
 INPUT: 
 - dMRI files in `derivatives/dMRI_op{OR}np/sub-sID/ses-ssID/dwi`
 
 OUTPUT: 
-- Diffusion kurtosis and kurtosis (and tensor) parametric maps in `derivatives/dMRI_op{OR}np/sub-sID/ses-ssID/noddi`
+- Diffusion kurtosis and kurtosis (and tensor) parametric maps in `derivatives/dMRI_op{OR}np/sub-sID/ses-ssID/dwi/noddi`
+- The generated files in the `noddi` folder are:  
+sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_recon-NODDI-dPar-0p0017_FIT_ICVF.nii = Neurite density (or intra-cellular volume fraction)  
+sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_recon-NODDI-dPar-0p0017_FIT_ISOVF.nii = CSF volume fraction  
+sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_recon-NODDI-dPar-0p0017_FIT_OD.nii = Orientation dispersion index (ODI)  
+sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_recon-NODDI-dPar-0p0017_FIT_dir.nii = ??  
+- A NODDI-gradient file is also generated (from bval/bvec) saved in `derivatives/dMRI_op{OR}np/sub-sID/ses-ssID/dwi`   
+sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi.scheme
 
-Estimation of
 
+Estimation of NODDI is done using the [AMICO](https://github.com/daducci/AMICO) software. 
 
-HERE PIC EXAMPLES
+Currently, there is no consencus on the optimal NODDI parameters that should be used for neonatal data. For adults, parallell diffusivity (`dPar`) is set to 1.7e-3, and most of the current neonatal NODDI studies have used this value. However, a recent study (Guerrero et al 2021) suggested that dPar=1.7e-3 is too high for neonatal WM and GM, and that the optimal value of dPar in WM to around 1.45e-3. Nevertheless, lowering the dPar-vaule results in salt-n-peppar patterns in especially the periventriclar WM on orientation dispersion imaging (ODI) maps. The salt-n-peppar behaviour suggests missfitting. 
+
+In the NODDI estimation in KPUM_NODDI, that value of dPar can be altered. Therefore, the file names are tagged with the dPar-value used for the fit, i.e. `_recon-NODDI-dPar-"value"_`.
+
+and in the file manager
+![image](PICs/Data_Pipeline/noddi.png)
+
 
 ## 4. Registration
 INPUT: 
 - dMRI files in `derivatives/dMRI_op{OR}np/sub-sID/ses-ssID/dwi`
 
 OUTPUT: 
-- Diffusion kurtosis and kurtosis (and tensor) parametric maps in `derivatives/dMRI_op{OR}np/sub-sID/ses-ssID/noddi`
+- Transformations between anatomical spaces (e.g. T2w space `_space-T2w_`), atlases in `KPUM_NODDI/Data/atlases` (e.g. JHU = `_space-JHU_`) and diffusion space (`_space-dwi_`) are saved in `derivatives/dMRI_op{OR}np/sub-sID/ses-ssID/xfm`
+- Corresponding anatomical parcellation maps are transformed into diffusion space (`_space-dwi_`) and saved in the folder `derivatives/dMRI_op{OR}np/sub-sID/ses-ssID/dwi/parcellation`
+
+For the analysis anatomical parcellation maps, either generated in the subject's anatomical space or from atlases, are used for dMRI parametric analysis in the study. 
+
+Kentaro's approach have been to use [MRI Studio](https://www.mristudio.org/) to co-register the Trace dMRI-image to the JHU atlas. The parcellation of the JHU atlas has been transformed into dMRI space and used for analysis. This is currently the adapted methodology in KPUM_NODDI.  
+
+HERE PIC EXAMPLES
+
+## 5. Tractography 
+INPUT: 
+- dMRI files in `derivatives/dMRI_op{OR}np/sub-sID/ses-ssID/dwi`
+
+OUTPUT: 
+- Output...
 
 HERE PIC EXAMPLES

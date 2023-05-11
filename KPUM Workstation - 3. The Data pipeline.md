@@ -38,8 +38,9 @@ KPUM_NODDI/Data
     └── sequences   <= Scanning protocols (PDFs of MR-protocols)
 ```
 
-or visualised in the file manager:
+and in the file manager:
 ![image](PICs/Data_Pipeline/Studydir_folder.png)  
+NOTE - the `sourcedata` folder can be shown in the "studydir" by creating a  symbolic link to `KPUM_NODDI/DICOM_KPUM_NODDI/sourcedata`. 
 
 # 1. Conversion of DICOM data into NIfTI data
 This is done in 3 steps (A to C):
@@ -58,7 +59,7 @@ Each subject's session data is saved in subfolders with name `sID_ssID_number_Da
 - `number = exportation number (decided by scanner)`
 - `DateMRI = date of MR-scan (format YYYYMMDD)`  
 
-HERE PIC OF SUBFOLDERS
+HERE EXAMPLE WITH PIC OF SUBFOLDERS
 
 ### B. Re-organization and pseudo-anonymization of DICOM data 
 INPUT: 
@@ -71,7 +72,40 @@ The folder and file organization and naming of the raw DICOM data in `KPUM_NODDI
 
 In this step, the raw DICOM data is re-organized and psuedo-anonymized so that the folder and file organization and naming becomes "human readable". They are then saved in subfolder `KPUM_NODDI/DICOM_KPUM_NODDI/ses-sID/ses-ssID`
 
-HERE PIC OF SUBFOLDERS
+In the example of subject 037 and session MR1 we get:
+
+```sh
+sourcedata/sub-037/ses-MR1/
+├── s01_SURVEY_H32
+├── s02_SURVEY_FLASH_SAG
+├── s03_FLAIR_TRA_FS
+├── s04_T2W_TRA
+├── s05_FLAIR_TRA_FS
+├── s06_T2W_MCRIB
+├── s07_MPRAGE
+├── s08_T2starW_COR
+├── s09_MPRAGE
+├── s100_MPRAGE
+├── s10_SWI_TRA
+├── s11_SWI_TRA
+├── s12_FLAIR_TRA_FS
+├── s13_DTI_2.5mm_iso
+├── s14_DTI_2.5mm_iso
+├── s15_DTI_2.5mm_iso
+├── s16_DTI_2.5mm_iso
+├── s17_DTI_2.5mm_iso
+├── s18_DTI_2.5mm_iso
+├── s19_T2W_MCRIB
+├── s20_T2W_MCRIB
+├── s21_DKI_2.5mm_NODDI_dir-PA_2dir_0
+├── s22_DKI_2.5mm_NODDI_dir-AP_79dir_0_1000_2000
+├── s23_DKI_2.5mm_NODDI_dir-PA_2dir_0
+├── s24_MPRAGE
+└── s99_Phoenix_Document
+```
+or in file manager
+![image](PICs/Data_Pipeline/dicom2sourcedata.png)
+
 
 ### C. Conversion of DICOM data into NIfTI data
 INPUT:  
@@ -84,7 +118,37 @@ The conversion of the subject's re-organized and pseudo-anonymized session DICOM
 
 This results in a BIDS-like organization and naming of the NIfTI data in `KPUM_NODDI/Data/nifti/sub-sID/ses-ssID` 
 
-HERE EXAMPLE
+NOTE - the dMRI data gets tagged with `_dir-AP_` as it is acquired with phase-encoding direction A -> P. The NEW protocol contains series with reveresed phase-encoding direction (tagged in filename with `_dir-PA_`) and are saved in `fmap` folder
+
+In the example of subject 037 and session MR1 we get:
+```sh
+nifti/sub-037/ses-MR1/
+├── anat
+│   ├── sub-037_ses-MR1_FLAIR.json
+│   ├── sub-037_ses-MR1_FLAIR.nii
+│   ├── sub-037_ses-MR1_acq-mcrib_T2w.json
+│   ├── sub-037_ses-MR1_acq-mcrib_T2w.nii
+│   ├── sub-037_ses-MR1_acq-mprage_T1w.json
+│   ├── sub-037_ses-MR1_acq-mprage_T1w.nii
+│   ├── sub-037_ses-MR1_acq-swi_T2starw.json
+│   ├── sub-037_ses-MR1_acq-swi_T2starw.nii
+│   ├── sub-037_ses-MR1_acq-swi_rec-mnip_T2starw.json
+│   └── sub-037_ses-MR1_acq-swi_rec-mnip_T2starw.nii
+├── dwi
+│   ├── sub-037_ses-MR1_dir-AP_dwi.bval
+│   ├── sub-037_ses-MR1_dir-AP_dwi.bvec
+│   ├── sub-037_ses-MR1_dir-AP_dwi.json
+│   └── sub-037_ses-MR1_dir-AP_dwi.nii
+├── fmap
+│   ├── sub-037_ses-MR1_dir-PA_epi.json
+│   └── sub-037_ses-MR1_dir-PA_epi.nii
+├── logs
+├── session_QC.tsv
+└── sub-037_ses-MR1_sourcedata2nifti.tsv
+```
+or in file manager
+![image](PICs/Data_Pipeline/sourcedata2nifti.png)
+
 
 # 2. Visual Quality Control (QC) of NIfTI data
 INPUT: 
@@ -96,6 +160,21 @@ OUTPUT:
 The final step for the image data, before entering the dMRI analysis pipeline, is a visual quality control (QC). The reason is to spot datasets with large image artifacts or motion-corruption and which should not be used for the dMRI analysis pipeline. The QC also notes which dMRI b0-vols that should be used as PE-revPE pairs for the fieldmap.
 
 In the visual QC procedure, all the converted NIfTI images in the `nifti/sub-sID/ses-ssID` are visualized and the quality is noted in book keeping file `nifti/sub-sID/ses-ssID/session_QC.tsv`. This `session_QC.tsv` file is the output of the QC procedure.
+
+In the example of subject 035 and session MR1 the `session_QC.tsv" looks after QC editing:
+![image](PICs/Data_Pipeline/session_QC.png)
+
+For each image (listed in column 3 = filename), a value should be entered in the "qc_pass_fail" column (column 4). 
+Acceptable valuse are:
+- qc_pass_fail = 1  - the image has good enough quality for further analysis  
+- qc_pass_fail = 0.5 = image quality sub-optimal but probably good enough  for further analysis  
+- qc_pass_fail = 0 = poor image quality, should not be used for further analysis
+
+The person performing the QC should enter the initials in "qc_signature" column (column 5). E.g. `FL`, `KA` or `FL_and_KA`.
+
+The dMRI file that corresponds to the DKI data that should be used for the dMRI analysis pipeline be noted with "1" in "dMRI_DKI" column (column 6). 
+
+The volume for the b0 with the best quality for both dir-AP data (ORIG or NEW protocol) and dir-PA data (NEW protocol only) should be entered in columns "dMRI_vol_for_b0AP" (column 8) and "dMRI_vol_for_b0PA" (column 9) respectively. 
 
 # 3.  dMRI analysis pipeline
 For data acquired with the ORIG protocol, the pipeline follows standard steps for preprocessing neonatal dMRI data and DTI/DKI/NODDI-parameter estimation.
@@ -142,7 +221,34 @@ This steps includes copying relavant data from the `nifti` folder into `derivati
 
 In the case of the ORIG protocol, the derivatives-folder is `derivatives/dMRI_op`. In the case of the NEW protocol, the derivatives-folder is `derivatives/dMRI_np`.   
 
-HERE PIC EXAMPLES
+```sh 
+derivatives/dMRI_op/sub-035/ses-MR1/
+├── anat
+│   └── orig
+│       ├── sub-035_ses-MR1_FLAIR.json
+│       ├── sub-035_ses-MR1_FLAIR.nii
+│       ├── sub-035_ses-MR1_acq-mcrib_T2w.json
+│       ├── sub-035_ses-MR1_acq-mcrib_T2w.nii
+│       ├── sub-035_ses-MR1_acq-t2star_T2starw.json
+│       ├── sub-035_ses-MR1_acq-t2star_T2starw.nii
+│       ├── sub-035_ses-MR1_acq-tra_T2w.json
+│       └── sub-035_ses-MR1_acq-tra_T2w.nii
+├── dwi
+│   ├── orig
+│   │   ├── sub-035_ses-MR1_dir-AP_dwi.bval
+│   │   ├── sub-035_ses-MR1_dir-AP_dwi.bvec
+│   │   ├── sub-035_ses-MR1_dir-AP_dwi.json
+│   │   └── sub-035_ses-MR1_dir-AP_dwi.nii
+├── fmap
+│   └── orig
+│       ├── sub-035_ses-MR1_dir-PA_epi.json
+│       └── sub-035_ses-MR1_dir-PA_epi.nii
+├── logs
+│   └── sub-035_ses-MR1_dmri_prepare_pipeline.log
+├── qc
+├── session_QC.tsv
+└── xfm
+```
 
 ## 2. dMRI preprocessing
 INPUT: 
@@ -313,6 +419,15 @@ Currently, there is no consencus on the optimal NODDI parameters that should be 
 
 In the NODDI estimation in KPUM_NODDI, that value of dPar can be altered. Therefore, the file names are tagged with the dPar-value used for the fit, i.e. `_recon-NODDI-dPar-"value"_`.
 
+In the example of subject 035 and session MR1 we get:
+```sh
+sub-035/ses-MR1/dwi/noddi/
+├── config.pickle
+├── sub-035_ses-MR1_dir-AP_desc-preproc-inorm_recon-NODDI-dPar-0p0017_FIT_ICVF.nii
+├── sub-035_ses-MR1_dir-AP_desc-preproc-inorm_recon-NODDI-dPar-0p0017_FIT_ISOVF.nii
+├── sub-035_ses-MR1_dir-AP_desc-preproc-inorm_recon-NODDI-dPar-0p0017_FIT_OD.nii
+└── sub-035_ses-MR1_dir-AP_desc-preproc-inorm_recon-NODDI-dPar-0p0017_FIT_dir.nii
+```
 and in the file manager
 ![image](PICs/Data_Pipeline/noddi.png)
 
@@ -322,7 +437,7 @@ INPUT:
 - dMRI files in `derivatives/dMRI_op{OR}np/sub-sID/ses-ssID/dwi`
 
 OUTPUT: 
-- Transformations between anatomical spaces (e.g. T2w space `_space-T2w_`), atlases in `KPUM_NODDI/Data/atlases` (e.g. JHU = `_space-JHU_`) and diffusion space (`_space-dwi_`) are saved in `derivatives/dMRI_op{OR}np/sub-sID/ses-ssID/xfm`
+- Transformations between the diffusion space (`_space-dwi_`) and the anatomical spaces (e.g. T2w space `_space-T2w_`) or atlases  ( saved in `KPUM_NODDI/Data/atlases` - e.g. JHU = `_space-JHU_`) are saved in `derivatives/dMRI_op{OR}np/sub-sID/ses-ssID/xfm`
 - Corresponding anatomical parcellation maps are transformed into diffusion space (`_space-dwi_`) and saved in the folder `derivatives/dMRI_op{OR}np/sub-sID/ses-ssID/dwi/parcellation`
 
 For the analysis anatomical parcellation maps, either generated in the subject's anatomical space or from atlases, are used for dMRI parametric analysis in the study. 

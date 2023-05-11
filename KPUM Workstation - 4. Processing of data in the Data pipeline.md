@@ -301,26 +301,18 @@ Now, we are ready to run the `dmri_pipeline.sh` script.
 However, first we need to understand the Input/Output of the script. This is return by the script when running it without any inputs.
 
 ![image](PICs/Data_Pipeline/dmri_pipeline_bash_script.png)
-The script tells us it has 3 required arguments: 
-- "sID"  
-Subject ID (e.g. 035)
-- "ssID"  
-Session id (e.g. MR1)
-- studydir                      
-Studydir with full path (e.g. $PWD or /mnt/e/Finn/KPUM_NODDI/Data)
+The script tells us it has 3 required arguments (sID, ssID and studydir) and several optional arguments (which has defaults).
 
-Then there are several optional arguments (which has defaults).
+So when running the script with required input arguments, the optional arguments will be used with their default values. 
 
-So running the script with the required input arguments, then the optional arguments will use default values. 
-
-In our analysis we have opted to use `derivatives/dMRI_op` as the derivatives folder for running with the ORIG protocol.
+In our analysis we have opted to use `derivatives/dMRI_op` as the derivatives folder for running with the ORIG protocol, so we need to use this optional argument.
 
 E.g. running the dmri pipeline for subject 035 and session MR1 using the ORIG protocol, we have to run the script as 
 ```sh
 $ bash code/kpum_noddi/shell/dmri_pipeline.sh 035 MR1 -derivatives derivatives/dMRI_op
 ```
 
-We can also make use of the NEW protocol for which we should use  `derivatives/dMRI_np` as the derivatives folder. Now running a subject with the NEW protocol, we need to tell the script that we should use this by giving it the optional argument `-p NEW` or `-protocol NEW`. 
+We can also make use of the NEW protocol for which we should use  `derivatives/dMRI_np` as the derivatives folder. Now running a subject with the NEW protocol, we need to tell the script that we should use this by giving it the optional argument as `-p NEW`, or `-protocol NEW`. 
 
 E.g. running the dmri pipeline for subject 035 and session MR1 using the NEW protocol, we have to run the script as 
 ```sh
@@ -333,7 +325,7 @@ E.g. running the dmri pipeline for subject 035 and session MR1 using the ORIG pr
 ```sh
 $ bash code/kpum_noddi/shell/dmri_pipeline.sh 035 MR1 -derivatives derivatives/dMRI_op -dPar 0.0018
 ```
-or for the same subject and session but using dPar=0.0020 and the NEW protocol, we have to run the script as 
+or for the same subject and session but using dPar=0.0020 and the NEW protocol, we run the script as 
 ```sh
 $ bash code/kpum_noddi/shell/dmri_pipeline.sh 035 MR1 -derivatives derivatives/dMRI_np -protocol NEW -dPar 0.0020
 ```

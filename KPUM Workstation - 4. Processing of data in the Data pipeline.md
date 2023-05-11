@@ -301,9 +301,7 @@ Now, we are ready to run the `dmri_pipeline.sh` script.
 However, first we need to understand the Input/Output of the script. This is return by the script when running it without any inputs.
 
 ![image](PICs/Data_Pipeline/dmri_pipeline_bash_script.png)
-The script tells us it has 3 required arguments (sID, ssID and studydir) and several optional arguments (which has defaults).
-
-So when running the script with required input arguments, the optional arguments will be used with their default values. 
+The script tells us it has 3 required arguments (sID, ssID and studydir) and several optional arguments (which has defaults). So when running the script with only the required input arguments, the optional arguments will take on  their default values.
 
 In our analysis we have opted to use `derivatives/dMRI_op` as the derivatives folder for running with the ORIG protocol, so we need to use this optional argument.
 

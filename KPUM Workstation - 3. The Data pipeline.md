@@ -446,7 +446,7 @@ Kentaro's approach have been to use [MRI Studio](https://www.mristudio.org/) to 
 
 HERE PIC EXAMPLES
 
-## 5. Tractography 
+## 5. dMRI Tractography 
 INPUT: 
 - dMRI files in `derivatives/dMRI_op{OR}np/sub-sID/ses-ssID/dwi`
 

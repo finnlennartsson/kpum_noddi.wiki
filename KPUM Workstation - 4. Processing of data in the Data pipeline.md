@@ -1,18 +1,18 @@
 # File and Folder structure
-## KPUM NODDI 
-The overall parent directory for this study is the `KPUM_NODDI` folder. This contains the study's folder for raw DICOMs are exported from the scanner and the 
+The overall parent directory for this study is the `KPUM_NODDI` folder containing: 
+1. DICOM directory `KPUM_NODDI/DICOM_KPUM_NODDI`
+2. Study directory `KPUM_NODDI/Data`
 
-## KPUM_NODDI/DICOM_KPUM_NODDI = Raw DICOM directory 
-Raw DICOM images are exported from the scanner and saved in this folder with folder names as `sID_ssID_number_DateMRI`, where 
-- `sID = study ID (e.g. 032)`
-- `ssID = session ID (MR1 or MR2)`
-- `number = exportation number (decided by scanner)`
-- `DateMRI = date of MR-scan (format YYYYMMDD)`  
+## The DICOM directory 
+It is located in `KPUM_NODDI/DICOM_KPUM_NODDI` and contains:  
+    - the rawdata DICOM data located in subfolders  
+    HERE PIC OF FOLDER  
+    - the pseudo-anonymized DICOM data located in the subfolder `sourcedata`    
+    HERE PIC OF FOLDER  
+    
+The `DICOM_KPUM_NODDI` folder harboring all the study's DICOM images, both raw DICOM data and re-organized, pseudo-anonymized DICOM data, is located on the `external HD`.
 
-An overview of the procedure is given this image ![image](PICs/Data_Pipeline/DICOM_from_scanner_to_external_HD.png)
-
-
-## KPUM_NODDI/Data = the study's "studydir"
+## The study's "studydir"
 The study's "studydir" is `KPUM_NODDI/Data`. The files and folders of the "studydir" are organized in a [BIDS-inspired](https://bids.neuroimaging.io/) fashion:
 ```sh
 KPUM_NODDI/Data
@@ -58,11 +58,8 @@ It can also by shutdown from "Running" tab by using the "Shutdown" bottom
 When you are finished working all the notebooks (i.e. you should have "Closed and halted" all the notebooks). You have to shutdown the Jupyter Notebook. This is done by pressing "Quit" in the jupyter tab.
  ![image](PICs/Preparation_and_Running_a_Notebook/Notebook_Quit_Jupyter.png)
 
-# Data pipeline
-The dMRI pipeline
-
-## Data pipeline with Jupyter Notebooks
-A collection of Jupyter Notebooks are found in the subfolder `notebooks`. Run the Jupyter Notebooks by following the instructions above.
+# Processing of data in the Data pipeline
+A collection of Jupyter Notebooks are found in the code directory subfolder `code/kpum_noddi/notebooks`. Run the Jupyter Notebooks by following the instructions above.
 
 ### 1. Re-organization and anonymization of DICOM data 
 Done by notebook `dicomdir2sourcedata.ipynb`
@@ -87,26 +84,25 @@ In this example we want to convert `037` and `MR1`.
 and fill in this information in the Jupyter Notebook
 ![image](PICs/Running_dMRI_Notebooks/dicomdir2sourcedata4b.png)  
 
-Make sure that you put a "#" in front over everything that should not be active. In-activated code will be "green" in the Jupyter Notebook.  
+NOTE - Make sure that you put a "#" in front over everything that should not be active. In-activated code will be "green" in the Jupyter Notebook.  
 
 Now, run the Notebook.
 
-This will transfer the DICOM data into the sourcedata folder.  
+This will transfer the DICOM data into the `sourcedata` folder.  
 
 In the example of `009` and `MR1`
-![image](PICs/Running_dMRI_Notebooks/dicomdir2sourcedata5.png)
 ![image](PICs/Running_dMRI_Notebooks/dicomdir2sourcedata6.png)
 
 In the example of `037` and `MR1`
-![image](PICs/Running_dMRI_Notebooks/dicomdir2sourcedata5b.png)
 ![image](PICs/Running_dMRI_Notebooks/dicomdir2sourcedata6b.png)
 
-The booking keep tsv-file `sourcedata/Subject_Tracker_for_dicomdir2sourcedata.tsv` logs the conversions. The file can be inspected in Excel, or as here in Visual Code.
+The book-keeping tsv-file `sourcedata/Subject_Tracker_for_dicomdir2sourcedata.tsv` logs the conversions. The file can be inspected in Excel, or as here in Visual Code.
 ![image](PICs/Running_dMRI_Notebooks/dicomdir2sourcedata7.png)
 
 ### 2. Conversion of DICOM into NIfTI 
 Done by notebook `sourcedata2nifti.ipynb`
 
+The book-keeping tsv-file `nifti/Subject_Tracker_for_sourcedata2nifti.tsv` logs the conversions. The file can be inspected in Excel, or as here in Visual Code.
 
 ### 3. QC of NIfTI data
 Done by notebook `visualQC_nifti.ipynb`

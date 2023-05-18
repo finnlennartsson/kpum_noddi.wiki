@@ -490,22 +490,23 @@ OUTPUT:
 The tractography pipeline that is implemented follows a standard anatomically-constrained probabilistic CSD whole-brain tractography as implemented in Finn's other studies. 
 
 
-A. Reponse function estimation
+A. Reponse function estimation  
 Uses shell script `shell/response.sh`
 
-B. CSD estimation
+B. CSD estimation  
 Uses shell script `shell/csd.sh`
 
-C. Generation of 5TT image 
-sMRI_preprocess.sh
+C. Generation of 5TT image  
+#sMRI_preprocess.sh
 neonatal-5TT (neonatal-5TT_DrawEM or neonatal-5TT_MCRIB)
+Takes around ... XXhYYm
 
-D. Registration
+D. Registration  
 registration.sh
 
-E. Tractography
+E. Tractography  
 tractography.sh
 
-F. Connectome generation
+F. Connectome generation  
 connectome.sh
 

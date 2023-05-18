@@ -403,12 +403,12 @@ INPUT:
 - dMRI files in `derivatives/dMRI_op{OR}np/sub-sID/ses-ssID/dwi`
 
 OUTPUT: 
-- Diffusion kurtosis and kurtosis (and tensor) parametric maps in `derivatives/dMRI_op{OR}np/sub-sID/ses-ssID/dwi/noddi`
+- NODDI parametrics maps in `derivatives/dMRI_op{OR}np/sub-sID/ses-ssID/dwi/noddi`
 - The generated files in the `noddi` folder are:  
-sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_recon-NODDI-dPar-0p0017_FIT_ICVF.nii = Neurite density (or intra-cellular volume fraction)  
-sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_recon-NODDI-dPar-0p0017_FIT_ISOVF.nii = CSF volume fraction  
-sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_recon-NODDI-dPar-0p0017_FIT_OD.nii = Orientation dispersion index (ODI)  
-sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_recon-NODDI-dPar-0p0017_FIT_dir.nii = ??  
+`sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_recon-NODDI-dPar-0p0017_FIT_ICVF.nii` = Neurite density (or intra-cellular volume fraction)  
+`sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_recon-NODDI-dPar-0p0017_FIT_ISOVF.nii` = CSF volume fraction  
+`sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_recon-NODDI-dPar-0p0017_FIT_OD.nii` = Orientation dispersion index (ODI)  
+`sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_recon-NODDI-dPar-0p0017_FIT_dir.nii` = ??  
 - A NODDI-gradient file is also generated (from bval/bvec) saved in `derivatives/dMRI_op{OR}np/sub-sID/ses-ssID/dwi`   
 sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi.scheme
 

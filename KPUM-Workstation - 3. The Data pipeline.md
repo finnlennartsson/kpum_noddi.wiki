@@ -7,46 +7,12 @@ The KPUM NODDI data pipeline consist of three parts:
 The whole data pipeline is summarized in the figure below.
 ![image](PICs/Data_Pipeline/Processing_Pipeline_-_Flowchart.png)
 
-# File and folder organization
-Central to this study is the organization of the data. 
-
-The overall parent directory for this study is the `KPUM_NODDI` folder containing: 
-1. DICOM directory `KPUM_NODDI/DICOM_KPUM_NODDI`
-2. Study directory `KPUM_NODDI/Data`
-
-### The DICOM directory 
-It is located in `KPUM_NODDI/DICOM_KPUM_NODDI` and contains:  
-    - the rawdata DICOM data located in subfolders  
-    HERE PIC OF FOLDER  
-    - the pseudo-anonymized DICOM data located in the subfolder `sourcedata`    
-    HERE PIC OF FOLDER  
-    
-The `DICOM_KPUM_NODDI` folder harboring all the study's DICOM images, both raw DICOM data and re-organized, pseudo-anonymized DICOM data, is located on the `external HD`.
-
-### The Study Directory ("studydir") 
-The "studydir" is located in `KPUM_NODDI/Data`.  
-
-It contains anonymized data and can be located on any device.
-
-The files and folders of the "studydir" are organized in a [BIDS-inspired](https://bids.neuroimaging.io/) fashion:  
-```sh
-KPUM_NODDI/Data
-    ├── atlases     <= Atlases used in the study (e.g. JHU)
-    ├── code        <= Any code or misc files you need
-    ├── derivatives <= Processed data (i.e. the dMRI pipeline)
-    ├── nifti       <= NIfTI images (i.e. the rawdata folder)
-    └── sequences   <= Scanning protocols (PDFs of MR-protocols)
-```
-
-and in the file manager:
-![image](PICs/Data_Pipeline/Studydir_folder.png)  
-NOTE - the `sourcedata` folder can be shown in the "studydir" by creating a  symbolic link to `KPUM_NODDI/DICOM_KPUM_NODDI/sourcedata`. 
 
 # 1. Conversion of DICOM data into NIfTI data
 This is done in 3 steps (A to C):
 ### A. Exportation of DICOM data from the MRI acquisition:  
 INPUT: 
-- Exportation of DICOMs from MR-console (or from SECTRA-PACS)    
+- DICOMs from the MR-console (or from SECTRA-PACS)    
 
 OUTPUT:   
 - DICOM images in `KPUM_NODDI/DICOM_KPUM_NODDI/sID_ssID_number_DateMRI`  
@@ -114,9 +80,9 @@ INPUT:
 OUTPUT:  
 - NIfTI images `KPUM_NODDI/Data/nifti/sub-sID/ses-ssID`
 
-The conversion of the subject's re-organized and pseudo-anonymized session DICOM data in `KPUM_NODDI/DICOM_KPUM_NODDI/sourcedata/sub-sID/ses-ssID` is done by matching the DICOM series that should be converted into specific NIfTI files. In cases when multiple DICOM series exists, e.g. re-runs, then the best DICOM series is chosen. If no DICOM series exist or is good enough, the entry is left "blank".   
+The conversion of the subject's re-organized and pseudo-anonymized session DICOM data in `KPUM_NODDI/DICOM_KPUM_NODDI/sourcedata/sub-sID/ses-ssID` is done by matching the DICOM series that should be converted into specific NIfTI files. In cases when multiple DICOM series exists, e.g. re-runs or for the `DKI dir-PA` in the NEW protocol, then the best DICOM series is chosen. If no DICOM series exist or is good enough, the entry is left "blank".   
 
-This results in a BIDS-like organization and naming of the NIfTI data in `KPUM_NODDI/Data/nifti/sub-sID/ses-ssID` 
+This results in a BIDS-like organization and naming of the NIfTI data in `KPUM_NODDI/Data/nifti/sub-sID/ses-ssID`.
 
 NOTE - the dMRI data gets tagged with `_dir-AP_` as it is acquired with phase-encoding direction A -> P. The NEW protocol contains series with reveresed phase-encoding direction (tagged in filename with `_dir-PA_`) and are saved in `fmap` folder
 
@@ -321,13 +287,13 @@ INPUT:
 OUTPUT: 
 - Diffusion tensor and tensor parametric maps in `derivatives/dMRI_op{OR}np/sub-sID/ses-ssID/dwi/dti`  
 - The generated files in the `dti` folder are:  
-sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_AD.nii = axial diffusivity  
-sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_DT.nii = diffusion tensor  
-sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_FA.nii = fractional anisotropy   
-sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_MD.nii = mean diffusivity  
-sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_RD.nii = radial diffusivity  
-sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_RGB.nii = color-coded FA-map  
-sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_Trace.nii = Trace (3 x MD)  
+`sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_AD.nii` = axial diffusivity  
+`sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_DT.nii` = diffusion tensor  
+`sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_FA.nii` = fractional anisotropy   
+`sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_MD.nii` = mean diffusivity  
+`sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_RD.nii` = radial diffusivity  
+`sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_RGB.nii` = color-coded FA-map  
+`sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_Trace.nii` = Trace (3 x MD)  
 
 This is done using [MRtrix3](mrtix.org)'s command `dwi2tensor` followed by the command `tensor2metric`. Diffusion tensor fitting and tensor parametric maps are calculated using the b0 and b1000 data only (i.e. omitting higher shell b2000 data). 
 
@@ -354,21 +320,21 @@ INPUT:
 OUTPUT: 
 - Diffusion kurtosis and kurtosis (and tensor) parametric maps in `derivatives/dMRI_op{OR}np/sub-sID/ses-ssID/dwi/dki`
 - The generated files in the `dki` folder are:  
-sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_ad.nii = axial diffusivity  
-sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_ak.nii = axial kurtosis  
-sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_dk.nii = diffusion kurtosis  
-sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_dt.nii = diffusion tensor  
-sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_eval.nii = tensor eigenvalues  
-sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_evec.nii = tensor eigenvectors  
-sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_fa.nii = fractional anistropy  
-sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_ga.nii = geometrical anisotropy  
-sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_md.nii = mean diffusivity  
-sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_mk.nii = mean kurtosis  
-sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_mode.nii = ??  
-sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_rd.nii = radial diffusivity  
-sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_rgb.nii = color-coded FA-map  
-sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_rk.nii = radial kurtosis  
-sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_trace.nii = Trace image  
+`sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_ad.nii` = axial diffusivity  
+`sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_ak.nii` = axial kurtosis  
+`sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_dk.nii` = diffusion kurtosis  
+`sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_dt.nii` = diffusion tensor  
+`sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_eval.nii` = tensor eigenvalues  
+`sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_evec.nii` = tensor eigenvectors  
+`sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_fa.nii` = fractional anistropy  
+`sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_ga.nii` = geometrical anisotropy  
+`sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_md.nii` = mean diffusivity  
+`sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_mk.nii` = mean kurtosis  
+`sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_mode.nii` = ??  
+`sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_rd.nii` = radial diffusivity  
+`sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_rgb.nii` = color-coded FA-map  
+`sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_rk.nii` = radial kurtosis  
+`sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi_trace.nii` = Trace image  
 
 The kurtosis paramater maps are `_ak.nii`, `_rk.nii`, `_mk.nii`. 
 
@@ -419,7 +385,7 @@ Currently, there is no consencus on the optimal NODDI parameters that should be 
 
 In the NODDI estimation in KPUM_NODDI, that value of dPar can be altered. Therefore, the file names are tagged with the dPar-value used for the fit, i.e. `_recon-NODDI-dPar-"value"_`.
 
-In the example of subject 035 and session MR1 we get:
+In the example of subject 035 and session MR1 using and using dPar=0.0017 we get:
 ```sh
 sub-035/ses-MR1/dwi/noddi/
 ├── config.pickle

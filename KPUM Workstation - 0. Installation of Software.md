@@ -1,15 +1,15 @@
-Decision to go for a Windows Subsystem for Linux-based for the analysis pipeline!
+We decided to go for Windows Subsystem for Linux (WSL) for the Data analysis pipeline!
 
 # Windows Subsystem for Linux
 Installed [WSLg](https://learn.microsoft.com/en-us/windows/wsl/) with Ubuntu 22.04 LTS on both Finn's Laptop (Windows 11 Pro) and on KPUM Workstation (Windows 10). 
 
-On the KPUM Workstation, the Linux  
-username is set to `radio`, i.e. same user name as in Windows. The password is the same as in Windows.
+On the KPUM Workstation, the Linux. The username is set to `radio` (i.e. same user name as in Windows) and the password is the same as in Windows.
 
 For more documentation, see issue https://github.com/finnlennartsson/kpum_noddi/issues/20
 
 ## Use CUDA within WSL
-To make use of CUDA within WSL, follow [instructions from NVIDIA](https://developer.nvidia.com/cuda/wsl)   
+To make use of CUDA within WSL, follow [instructions from NVIDIA](https://developer.nvidia.com/cuda/wsl). 
+
 Ideally, the appropriate NVIDIA driver should be installed prior to installing the WSL, but seems to with the reverse order.
 More information on using CUDA within WSL are given at [Microsoft - gpu-cuda-in-wsl](https://learn.microsoft.com/en-us/windows/ai/directml/gpu-cuda-in-wsl) and [Ubuntu - gpu on ubuntu on wsl2](https://ubuntu.com/tutorials/enabling-gpu-acceleration-on-ubuntu-on-wsl2-with-the-nvidia-cuda-platform#2-install-the-appropriate-windows-vgpu-driver-for-wsl)
 
@@ -31,12 +31,12 @@ conda activate kpum_wsl
 For more documentation, see issue https://github.com/finnlennartsson/kpum_noddi/issues/22
 
 ## Software installed within conda
-We install software within the conda environment `kpum_wsl`. Remember to activiate this first (done automatically when running aliases `KPUM_NODDI` and `KPUM_NODDI_JUPYRER`).
+We install software within the conda environment `kpum_wsl`. Remember to activiate this first (done automatically when running aliases `KPUM_NODDI` and `KPUM_NODDI_JUPYTER`).
 ```
 conda activate kpum_wsl
 ```
 
-Remember to update package once installed!
+Remember to update the package once it is installed!
 ```
 conda update [package]
 ```
@@ -64,27 +64,29 @@ For more documentation, see issue https://github.com/finnlennartsson/kpum_noddi/
 
 
 ### Python packages
-[AMICO](https://github.com/daducci/AMICO) is used for NODDI calculations and installed following [installation instructions](https://github.com/daducci/AMICO/wiki/Installation).  
-AMICO requires the Python-packages [DIPY](dipy.org) and the [SPArse Modeling Software (SPAMS)](http://thoth.inrialpes.fr/people/mairal/spams/).  
-We have already installed DIPY but not [SPAMS](http://thoth.inrialpes.fr/people/mairal/spams/) which is done following [installation instructions for Linux](http://thoth.inrialpes.fr/people/mairal/spams/downloads.html) making sure to install requirements
+#### AMICO
+[AMICO](https://github.com/daducci/AMICO) is used for NODDI calculations and installed following [installation instructions](https://github.com/daducci/AMICO/wiki/Installation). AMICO requires the Python-packages [DIPY](dipy.org) and the [SPArse Modeling Software (SPAMS)](http://thoth.inrialpes.fr/people/mairal/spams/). We have already installed DIPY (see below) but not [SPAMS](http://thoth.inrialpes.fr/people/mairal/spams/) which is done following [installation instructions for Linux](http://thoth.inrialpes.fr/people/mairal/spams/downloads.html) making sure to install requirements
 ```
 sudo apt-get -y install libblas-dev liblapack-dev gfortran
 pip install spams
 pip install dmri-amico -U
 ```
-
+#### DIPY
 [dipy](https://dipy.org) following [suggestions for conda](https://dipy.org)  
 ```
 conda install -c conda-forge dipy
 ```
+#### GLOB 
 [glob2](https://github.com/miracle2k/python-glob2/) following [suggestions for conda](https://anaconda.org/conda-forge/glob2)  
 ```
 conda install -c conda-forge glob2
 ```
+#### PANDAS
 [pandas](https://pandas.pydata.org/) following [suggestions for conda](https://anaconda.org/conda-forge/pandas) 
 ```
 conda install -c conda-forge pandas
 ```
+#### PYDICOM
 [pydicom](https://pydicom.github.io/pydicom/dev/index.html#) following [suggestions for conda](https://anaconda.org/conda-forge/pydicom)  
 ```
 conda install -c conda-forge pydicom
@@ -93,9 +95,9 @@ conda install -c conda-forge pydicom
 ## Software installed outside of conda
 
 ### ANTs
-Installed [ANTs](https://github.com/ANTsX/ANTs) by building from source using [installation instructions from building from source on github](https://github.com/ANTsX/ANTs/wiki/Compiling-ANTs-on-Linux-and-Mac-OS).  
-Installation was done using the [antsInstallExample](https://github.com/cookpa/antsInstallExample)  
-Note, the binaries needs to be put into to `$PATH`. Done by adding this to `~/.bashrc`.
+Installed [ANTs](https://github.com/ANTsX/ANTs) by building from source using [installation instructions from building from source on github](https://github.com/ANTsX/ANTs/wiki/Compiling-ANTs-on-Linux-and-Mac-OS).Installation was done using the [antsInstallExample](https://github.com/cookpa/antsInstallExample)  
+
+Note, the binaries needs to be put into to `$PATH`. Done by adding this to `~/.bashrc` (see below).
 
 ### FSL
 [FSL]() is installed locally using the `fslinstaller.py`. The installer uses its own miniconda (not our kpum_wsl environment).
@@ -106,12 +108,12 @@ For more documentation, see issue https://github.com/finnlennartsson/kpum_noddi/
 Installed [MRTrix3](mrtrix.org) by building from source and following instructions for [building MRtrix3 from source](https://mrtrix.readthedocs.io/en/latest/installation/build_from_source.html)  
 
 
-## Setup us Linux terminal environment
+## Setup us Linux terminal environment on the KPUM WORKSTATION
 ### ~/.bashrc
-
+The local `.bashrc`-file is modified to automatically mount the external HD (to E: when connected) and to add the installed software above to the `$PATH`
 ```sh
 ###########################################################
-### USER DEFINED BELOW HERE on KPUM Workstation
+### USER DEFINED - below 
 
 # automatically mount external HD which is mounted on E:
 wsl.exe -u root -e mount -t drvfs E: /mnt/e > /dev/null 2>&1
@@ -129,13 +131,14 @@ export PATH="$HOME/software/mrtrix3/bin:$PATH"
 
 ```
 ### ~/.bash_aliases
+We also set two useful aliases `KPUM_NODDI` and `KPUM_NODDI_JUPYTER` in the `.bash_aliases`-file.
 ```sh
 #!/bin/bash
 
 # File for setting aliases on KPUM Workstation
 
 alias KPUM_NODDI='
-studydir=/mnt/e/Research/Projects/KPUM_NODDI/Data;
+studydir=/mnt/e/Finn/KPUM_NODDI/Data;
 conda activate kpum_wsl;
 FSLOUTPUTTYPE=NIFTI
 if [ -d $studydir ]; then
@@ -145,6 +148,21 @@ else
         cd $HOME;
 fi'
 
-alias KPUM_NODDI_JUPYTER='
-'
+alias KPUM_NODDI_JYPUTER='
+codedir=$HOME/KPUM_NODDI/code/kpum_noddi;
+conda activate kpum_wsl;
+FSLOUTPUTTYPE=NIFTI
+if [ -d $codedir ]; then
+        echo "Going to $codedir"
+        cd $codedir;
+        echo "Make a "hard" pull from github"
+        git fetch
+        git reset --hard HEAD
+        git merge '@{u}'
+        echo "Start Jupyter Notebook"
+        jupyter-notebook
+else
+        echo "Could not find $codedir, instead go to $HOME";
+        cd $HOME;
+fi'
 ```

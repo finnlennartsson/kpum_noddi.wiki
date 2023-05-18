@@ -96,7 +96,7 @@ To load images, use the "File" tab.
 ![image](PICs/Preparation_and_Running_a_Notebook/mrview4.png) and press "Open" to view NIfTI-files (.nii/.nii.gz) or MRtrix's own fileformat (.mif/.mif.gz), or "DICOM import" to select a DICOM folder to import (and view).  
 
 ### Viewing images in MRview 
-Images are automatically loaded.
+Images are automatically loaded for viewing.
 ![image](PICs/Preparation_and_Running_a_Notebook/mrview6.png) 
 
 Several goods features (along with their keyboard shortcuts)are found under the tab "View".
@@ -108,10 +108,10 @@ I strongly recommend viewing images in "Ortho view" (change to this via the "Vie
 Sometimes the colourmap is not correct (e.g. `DKI dir-PA` which loads with a RGB colourmap). To change the colormap (to Gray) use the "Colourmap" tab. 
 ![image](PICs/Preparation_and_Running_a_Notebook/mrview9.png) 
 
-4-dimensional images (e.g. dMRI data) are launched as 3D images with image volumes in the 4th image dimension. To change between the volumes use "Arrow >" which changes the in the volume index.
+4-dimensional images (e.g. dMRI data) are launched as 3D images with the image volumes along the 4th dimension. To change between the image volumes use "Arrow >" which changes the in the volume index.
 
-Here is the 1st volume (with volume index 0) ![image](PICs/Preparation_and_Running_a_Notebook/mrview10.png) 
-and here is the 2nd volume (with volume index 1) 
+Here the 1st volume (with volume index 0) is viewed ![image](PICs/Preparation_and_Running_a_Notebook/mrview10.png) 
+and here is the 2nd volume (with volume index 1)  
 ![image](PICs/Preparation_and_Running_a_Notebook/mrview11.png) 
 
 

@@ -79,6 +79,8 @@ INPUT:
 
 OUTPUT:  
 - NIfTI images `KPUM_NODDI/Data/nifti/sub-sID/ses-ssID`
+- TSV-conversion file in `KPUM_NODDI/Data/nifti/sub-sID/ses-ssID`: 
+`sub-sID_ses-ssID_sourcedata2nifti.tsv`
 
 The conversion of the subject's re-organized and pseudo-anonymized session DICOM data in `KPUM_NODDI/DICOM_KPUM_NODDI/sourcedata/sub-sID/ses-ssID` is done by matching the DICOM series that should be converted into specific NIfTI files. In cases when multiple DICOM series exists, e.g. re-runs or for the `DKI dir-PA` in the NEW protocol, then the best DICOM series is chosen. If no DICOM series exist or is good enough, the entry is left "blank".   
 
@@ -115,6 +117,7 @@ nifti/sub-037/ses-MR1/
 or in file manager
 ![image](PICs/Data_Pipeline/sourcedata2nifti.png)
 
+The generated TSV-file keeps track of which images that has been converted. 
 
 # 2. Visual Quality Control (QC) of NIfTI data
 INPUT: 
@@ -412,11 +415,32 @@ Kentaro's approach have been to use [MRI Studio](https://www.mristudio.org/) to 
 
 HERE PIC EXAMPLES
 
-## 5. dMRI Tractography 
+## 5. dMRI Tractography (NEW protocol)
 INPUT: 
 - dMRI files in `derivatives/dMRI_op{OR}np/sub-sID/ses-ssID/dwi`
 
 OUTPUT: 
 - Output...
 
-HERE PIC EXAMPLES
+The tractography pipeline that is implemented follows a standard anatomically-constrained probabilistic CSD whole-brain tractography as implemented in Finn's other studies. 
+
+
+A. Reponse function estimation
+Uses shell script `shell/response.sh`
+
+B. CSD estimation
+Uses shell script `shell/csd.sh`
+
+C. Generation of 5TT image 
+sMRI_preprocess.sh
+neonatal-5TT (neonatal-5TT_DrawEM or neonatal-5TT_MCRIB)
+
+D. Registration
+registration.sh
+
+E. Tractography
+tractography.sh
+
+F. Connectome generation
+connectome.sh
+

@@ -141,7 +141,7 @@ INPUT:
 
 OUTPUT:  
 - NIfTI images `KPUM_NODDI/Data/nifti/sub-sID/ses-ssID`
-- TSV-conversion file in `KPUM_NODDI/Data/nifti/sub-sID/ses-ssID`: 
+- TSV-conversion file in `KPUM_NODDI/Data/nifti/sub-sID/ses-ssID`:  
 `sub-sID_ses-ssID_sourcedata2nifti.tsv`
 
 The conversion of the subject's re-organized and pseudo-anonymized session DICOM data in `KPUM_NODDI/DICOM_KPUM_NODDI/sourcedata/sub-sID/ses-ssID` is done by matching the DICOM series that should be converted into specific NIfTI files. In cases when multiple DICOM series exists (e.g. re-runs or for the `DKI dir-PA` in the NEW protocol), then the best DICOM series is chosen. If no DICOM series exist or is good enough, the entry is left "blank".   
@@ -192,7 +192,7 @@ The final step for the image data, before entering the dMRI analysis pipeline, i
 
 In the visual QC procedure, all the converted NIfTI images in the `nifti/sub-sID/ses-ssID` are visualized and the quality is noted in book keeping file `nifti/sub-sID/ses-ssID/session_QC.tsv`. This `session_QC.tsv` file is the output of the QC procedure.
 
-In the example of subject 035 and session MR1 the `session_QC.tsv" looks after QC editing:
+In the example of subject 035 and session MR1, this is how the `session_QC.tsv` file can look after visual QC-assessment and editing of the tsv-file:
 ![image](PICs/Data_Pipeline/session_QC.png)
 
 For each image (listed in column 3 = filename), a value should be entered in the "qc_pass_fail" column (column 4). 
@@ -201,11 +201,11 @@ Acceptable valuse are:
 - qc_pass_fail = 0.5 = image quality sub-optimal but probably good enough  for further analysis  
 - qc_pass_fail = 0 = poor image quality, should not be used for further analysis
 
-The person performing the QC should enter the initials in "qc_signature" column (column 5). E.g. `FL`, `KA` or `FL_and_KA`.
+The person performing the visual QC should enter his/her  initials in "qc_signature" column (column 5). E.g. `FL`, `KA` or `FL_and_KA`.
 
-The dMRI file that corresponds to the DKI data that should be used for the dMRI analysis pipeline be noted with "1" in "dMRI_DKI" column (column 6). 
+The dMRI file that corresponds to the `DKI dir-AP` data that should be used for the dMRI analysis pipeline be noted with "1" in "dMRI_DKI" column (column 6). 
 
-The volume for the b0 with the best quality for both dir-AP data (ORIG or NEW protocol) and dir-PA data (NEW protocol only) should be entered in columns "dMRI_vol_for_b0AP" (column 8) and "dMRI_vol_for_b0PA" (column 9) respectively. 
+The "volume index" for the b0 with the best quality for both `DKI dir-AP` data (ORIG or NEW protocol) and `DKI dir-PA` data (NEW protocol only) should be entered in columns "dMRI_vol_for_b0AP" (column 8) and "dMRI_vol_for_b0PA" (column 9) respectively. 
 
 # 3.  dMRI analysis pipeline
 For data acquired with the ORIG protocol, the pipeline follows standard steps for preprocessing neonatal dMRI data and DTI/DKI/NODDI-parameter estimation.
@@ -213,15 +213,15 @@ For data acquired with the ORIG protocol, the pipeline follows standard steps fo
 For data acquired with the NEW protocol, procedures for image distortion correction is included in the preprocessing and anatomically constrained CSD-probablistic white-matter fibre tractography is performed. 
 
 An overview of the dMRI pipeline is given in the 1-4 (5) below: 
-- ORIG/NEW protocol: steps include
+- "ORIG"/"NEW" protocol: steps include
 1. Preparation of dMRI pipeline
 2. dMRI data preprocessing  
-(NOTE - NEW protocol includes FSL's TOPUP image distortion correction) 
+("NEW" protocol includes FSL's TOPUP image distortion correction) 
 3. Parameter estimation (DTI/DKI/NODDI)
 4. Registration
 
-- NEW protocol: also includes
-5. Whole-brain probablistic CSD-tractography 
+- "NEW" protocol: also includes
+5. Whole-brain anatomical-constrained probablistic CSD-tractography 
 
 ## Files and Folder  
 Data is organised with inspiration/accordning to the FSL eddy-pipeline in the [3rd dHCP data release](https://biomedia.github.io/dHCP-release-notes/structure.html#diffusion-eddy-pipeline).
@@ -231,27 +231,29 @@ E.g. in the case of session MR1 for subject 010 (scanned with ORIG protocol), th
 derivatives/dMRI_op 
 	└── sub-010 
     	    └── ses-MR1 
-                ├── anat    <= anatomy files
-        	    ├── dwi     <= dwi files 
-        	    ├── fmap    <= fieldmaps (only NEW protocol)
-                ├── logs    <= log files from the dMRI pipeline
-        	    ├── qc      <= QC files (e.g. from eddy_quad)
-        	    └── xfm     <= transformations between spaces
+				├── anat    <= anatomy files
+				├── dwi     <= dwi files 
+				├── fmap    <= fieldmaps (only NEW protocol)
+				├── logs    <= log files from the dMRI pipeline
+				├── qc      <= QC files (e.g. from eddy_quad)
+				└── xfm     <= transformations between spaces
 ```
 or as viewed in a file manager
 ![image](PICs/Data_Pipeline/derivatives_sID_ssID_org.png)
 
 ## 1. Preparation for dMRI pipeline
 INPUT: 
-- Data in `nifti/sub-sID/ses-ssID` and QC book-keeping file `nifti/sub-sID/ses-ssID/session_QC.tsv`  
+- Data in `nifti/sub-sID/ses-ssID`
+- Edited visual QC book-keeping file `nifti/sub-sID/ses-ssID/session_QC.tsv`  
 
 OUTPUT: 
 - Relevant data for the dMRI pipeline copied into `derivatives/dMRI_op{OR}np/sub-sID/ses-ssID`
 
-This steps includes copying relavant data from the `nifti` folder into `derivatives` folder. 
+This steps includes copying relavant data from the `nifti` folder into the processing folder in `derivatives`. 
 
-In the case of the ORIG protocol, the derivatives-folder is `derivatives/dMRI_op`. In the case of the NEW protocol, the derivatives-folder is `derivatives/dMRI_np`.   
+In the case of the "ORIG" protocol, the derivatives-folder is `derivatives/dMRI_op`. In the case of the "NEW" protocol, the derivatives-folder is `derivatives/dMRI_np`.   
 
+E.g. in the case of session MR1 for subject 035 (scanned with "NEW" protocol), the data directory for the `derivatives/dMRI_op/sub-035/ses-MR1` contains:
 ```sh 
 derivatives/dMRI_op/sub-035/ses-MR1/
 ├── anat
@@ -280,6 +282,7 @@ derivatives/dMRI_op/sub-035/ses-MR1/
 ├── session_QC.tsv
 └── xfm
 ```
+Once the data has been transferred it is ready for processing.
 
 ## 2. dMRI preprocessing
 INPUT: 
@@ -291,36 +294,36 @@ OUTPUT:
 
 - Preprocessed and b0-intensity normalised dwi data (tagged in the filename with `_desc-preproc-inorm_`):  
 in BIDS-style .nii-format:   
-sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi.bval  
-sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi.bvec  
-sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi.json  
-sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi.nii  
+`sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi.bval`  
+`sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi.bvec`  
+`sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi.json`  
+`sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi.nii`  
 and in MRtrix's .mif-format  
-sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi.mif
+`sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi.mif`
 
 - Brain mask
 in BIDS-style .nii-format:   
-sub-sID_ses-ssID_space-dwi_mask.json  
-sub-sID_ses-ssID_space-dwi_mask.nii  
+`sub-sID_ses-ssID_space-dwi_mask.json`  
+`sub-sID_ses-ssID_space-dwi_mask.nii`  
 and in MRtrix's .mif-format  
-sub-sID_ses-ssID_space-dwi_mask.mif
+`sub-sID_ses-ssID_space-dwi_mask.mif`
 
 - Mean b0, b1000 and b2000 images   
-sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_meanb0.mif  
-sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_meanb1000.mif  
-sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_meanb2000.mif  
+`sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_meanb0.mif`  
+`sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_meanb1000.mif`  
+`sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_meanb2000.mif`  
 which are also skull-stripped  
-sub-sID_ses-ssID_dir-AP_desc-preproc-inorm-brain_meanb0.mif    
-sub-sID_ses-ssID_dir-AP_desc-preproc-inorm-brain_meanb1000.mif  
-sub-sID_ses-ssID_dir-AP_desc-preproc-inorm-brain_meanb2000.mif  
+`sub-sID_ses-ssID_dir-AP_desc-preproc-inorm-brain_meanb0.mif`   
+`sub-sID_ses-ssID_dir-AP_desc-preproc-inorm-brain_meanb1000.mif` 
+`sub-sID_ses-ssID_dir-AP_desc-preproc-inorm-brain_meanb2000.mif`  
 
 
-Preprocessing is performed in the `dwi/prepoc` subfolder [following standard procedures adviced in MRtrix3](https://mrtrix.readthedocs.io/en/latest/). 
+Preprocessing is performed in the `prepoc` subfolder (i.e. in `derivatives/dMRI_op{OR}np/sub-sID/ses-ssID/dwi/preproc`)  and is [following standard preprocessing procedures adviced in MRtrix3](https://mrtrix.readthedocs.io/en/latest/). 
 
-NOTE - The final step is a b0-intensity correction. This can be done on a group-level for the NEW protocol pipeline when the study is closed.  
+NOTE - The final step is a "b0-intensity" correction, where the tag `-inorm` indicates that is on an individual level (i.e. for the subject itself). "B0-intensity" correction can also be done on a group-level and this is important if techniques such as [MRtrix's FBA](https://mrtrix.readthedocs.io/en/0.3.16/workflows/fixel_based_analysis.html) is going to be used. For KPUM NODDI, this is only relevant for the "NEW" protocol and can only be done once the study has been closed (i.e. all subjects have been imaged). 
 
 ```sh
-dwi/
+sub-035/ses-MR1/dwi/
 ├── logs
 ├── orig
 ├── preproc

@@ -409,8 +409,8 @@ OUTPUT:
 `sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_recon-NODDI-dPar-0p0017_FIT_ISOVF.nii` = CSF volume fraction  
 `sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_recon-NODDI-dPar-0p0017_FIT_OD.nii` = Orientation dispersion index (ODI)  
 `sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_recon-NODDI-dPar-0p0017_FIT_dir.nii` = ??  
-- A NODDI-gradient file is also generated (from bval/bvec) saved in `derivatives/dMRI_op{OR}np/sub-sID/ses-ssID/dwi`   
-sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi.scheme
+- A NODDI-gradient file is also generated (from bval/bvec) and is saved in `derivatives/dMRI_op{OR}np/sub-sID/ses-ssID/dwi`:   
+`sub-sID_ses-ssID_dir-AP_desc-preproc-inorm_dwi.scheme`
 
 
 Estimation of NODDI is done using the [AMICO](https://github.com/daducci/AMICO) software. 

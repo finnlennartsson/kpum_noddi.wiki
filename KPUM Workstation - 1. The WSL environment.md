@@ -15,23 +15,35 @@ It is located in `KPUM_NODDI/DICOM_KPUM_NODDI` and contains:
 The `DICOM_KPUM_NODDI` folder harboring all the study's DICOM images, both raw DICOM data and re-organized, pseudo-anonymized DICOM data, is located on the `external HD`.
 
 ## The Study Directory ("studydir") 
-The "studydir" is located in `KPUM_NODDI/Data`.  
+The study's `"studydir"` is `KPUM_NODDI/Data`.  
 
 It contains anonymized data and can be located on any device.
 
-The files and folders of the "studydir" are organized in a [BIDS-inspired](https://bids.neuroimaging.io/) fashion:  
-```sh
+The files and folders of the `"studydir"` are organized in a [BIDS-inspired](https://bids.neuroimaging.io/) fashion:  
+```
 KPUM_NODDI/Data
     ├── atlases     <= Atlases used in the study (e.g. JHU)
-    ├── code        <= Any code or misc files you need
+    ├── code        <= Any code or misc files you need 
     ├── derivatives <= Processed data (i.e. the dMRI pipeline)
-    ├── nifti       <= NIfTI images (i.e. the rawdata folder)
+    ├── nifti       <= NIfTI images (i.e. the "rawdata" folder)
     └── sequences   <= Scanning protocols (PDFs of MR-protocols)
 ```
 
 and in the file manager:
 ![image](PICs/Data_Pipeline/Studydir_folder.png)  
-NOTE - the `sourcedata` folder can be shown in the "studydir" by creating a  symbolic link to `KPUM_NODDI/DICOM_KPUM_NODDI/sourcedata`. 
+The `sourcedata`-folder can be shown in the `"studydir"` by creating a  symbolic link to `KPUM_NODDI/DICOM_KPUM_NODDI/sourcedata`, as in picture above.
+
+## The Code Directory ("codedir")
+The code for this project is gathered in the github repository [kpum_noddi](https://github.com/finnlennartsson/kpum_noddi). 
+
+This can be cloned locally with the following command:
+```
+git clone https://github.com/finnlennartsson/kpum_noddi.git
+```
+
+The natural place for the cloned `kpum_noddi` repository is, as described above, in the `"studydir"/code`. 
+
+However, on the KPUM WORKSTATION, there is an unresolved problem in using the github within WSL and a mounted external HD. The current workaround is to put the `"codedir"` on the local hard drive in `$HOME/KPUM_NODDI/code/kpum_noddi` (i.e. in `/home/radio/KPUM_NODDI/code/kpum_noddi`).
 
 # Jupyter Notebooks on the KPUM Workstation
 Data is processed using [Jupyter Notebooks](https://jupyter.org/). The notebooks are located in `KPUM_NODDI/Data/code/kpum_noddi/notebooks` 
@@ -68,3 +80,39 @@ When you are finished working all the notebooks (i.e. you should have "Closed an
  ![image](PICs/Preparation_and_Running_a_Notebook/Notebook_Quit_Jupyter.png)
 
 # MRview on the KPUM Workstation
+[MRview](https://mrtrix.readthedocs.io/en/dev/reference/commands/mrview.html) is MRtrix's image viewer. This is a very versitale and easy-to-use image viewer. 
+It can be used for advanced image viewing, like in this example
+![image](PICs/Preparation_and_Running_a_Notebook/mrview.png)
+but also for viewing e.g. DICOMs.
+
+### Launching MRview
+Open a Ubuntu terminal and activate the conda environment KPUM_NODDI and then launching MRview by typing `mrview`.
+![image](PICs/Preparation_and_Running_a_Notebook/mrview2.png)
+MRview is launched in a separate window.
+![image](PICs/Preparation_and_Running_a_Notebook/mrview3.png)
+
+### Loading images in MRview 
+To load images, use the "File" tab. 
+![image](PICs/Preparation_and_Running_a_Notebook/mrview4.png) and press "Open" to view NIfTI-files (.nii/.nii.gz) or MRtrix's own fileformat (.mif/.mif.gz), or "DICOM import" to select a DICOM folder to import (and view).  
+
+### Viewing images in MRview 
+Images are automatically loaded.
+![image](PICs/Preparation_and_Running_a_Notebook/mrview6.png) 
+
+Several goods features (along with their keyboard shortcuts)are found under the tab "View".
+![image](PICs/Preparation_and_Running_a_Notebook/mrview7.png) 
+
+I strongly recommend viewing images in "Ortho view" (change to this via the "View" tab or with keyboard shortcut F2). E.g. to spot motion artifacts in axial scans (e.g. DKI) for which artifacts are more easily detected in sagittal and coronal views. 
+![image](PICs/Preparation_and_Running_a_Notebook/mrview8.png) 
+
+Sometimes the colourmap is not correct (e.g. `DKI dir-PA` which loads with a RGB colourmap). To change the colormap (to Gray) use the "Colourmap" tab. 
+![image](PICs/Preparation_and_Running_a_Notebook/mrview9.png) 
+
+4-dimensional images (e.g. dMRI data) are launched as 3D images with image volumes in the 4th image dimension. To change between the volumes use "Arrow >" which changes the in the volume index.
+
+Here is the 1st volume (with volume index 0) ![image](PICs/Preparation_and_Running_a_Notebook/mrview10.png) 
+and here is the 2nd volume (with volume index 1) 
+![image](PICs/Preparation_and_Running_a_Notebook/mrview11.png) 
+
+
+

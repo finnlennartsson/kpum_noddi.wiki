@@ -10,10 +10,10 @@ The whole data pipeline is summarized in the figure below.
 
 This section describes how Jupyter Notebooks can be used to process the data in KPUM NODDI Data pipeline.
 
-## 1. Conversion of DICOM data into NIfTI data
+# 1. Conversion of DICOM data into NIfTI data
 This is done in 3 steps (A to C):
 
-### A. Exportation of DICOM data from the MRI acquisition:  
+## A. Exportation of DICOM data from the MRI acquisition:  
 This is done by exporting raw DICOM data from the MR-scanner/console to the DICOM directoy `KPUM_NODDI/DICOM_KPUM_NODDI` on the `external HD`. 
 
 Each subject's session data is saved in subfolders with name `sID_ssID_number_DateMRI`, where 
@@ -24,7 +24,7 @@ Each subject's session data is saved in subfolders with name `sID_ssID_number_Da
 
 This step is done manually (no notebook).
 
-### B. Re-organization and anonymization of DICOM data 
+## B. Re-organization and anonymization of DICOM data 
 In this step, the raw DICOM data in `KPUM_NODDI/DICOM_KPUM_NODDI/sID_ssID_number_DateMRI` are re-organized and psuedo-anonymized so that folder and file organization and naming becomes "human readable". It is saved in subfolders in `KPUM_NODDI/DICOM_KPUM_NODDI/ses-sID/ses-ssID`.
 
 This step is implemented in the notebook `dicomdir2sourcedata.ipynb`
@@ -62,7 +62,7 @@ In the example of `037` and `MR1`
 The book-keeping tsv-file `sourcedata/Subject_Tracker_for_dicomdir2sourcedata.tsv` logs the conversions. The file can be inspected in Excel, or as here in Visual
 ![image](PICs/Running_dMRI_Notebooks/dicomdir2sourcedata7.png)
 
-## 2. Conversion of DICOM into NIfTI 
+# 2. Conversion of DICOM into NIfTI 
 The conversion of the subject's re-organized and pseudo-anonymized session DICOM data in `KPUM_NODDI/DICOM_KPUM_NODDI/sourcedata/sub-sID/ses-ssID` is done by matching DICOM series with specific NIfTI files. This results in a BIDS-like organization and naming of the NIfTI data in `KPUM_NODDI/Data/nifti/sub-sID/ses-ssID`.
 
 This step is implemented in the notebook `sourcedata2nifti.ipynb`
@@ -94,7 +94,7 @@ There is also an overall book-keeping tsv-file `Subject_Tracker_for_sourcedata2n
 ![image](PICs/Data_Pipeline/ipynb_sourcedata2nifti5.png)
 Once the subject has gone through QC (next step below), this entry in the TSV-file will change from "Pending" to "Done".
 
-## 3. Visual quality control (QC) of NIfTI data
+# 3. Visual quality control (QC) of NIfTI data
 Before entering the dMRI analysis pipeline, is a visual quality control (QC) is done of the NIfTI data. This is to spot datasets with (large) image artifacts or motion-corruption and which should not be used for the dMRI analysis pipeline. The QC also notes which dMRI b0-vols from `DKI dir-AP` and `DKI dir-PA` that should be used as PE-revPE pairs for the fieldmaps.
 
 This step is implemented in notebook `visualQC_nifti.ipynb`
@@ -222,25 +222,37 @@ Remember to save (Ctrl+S) after each time you enter data into the `session_QC.ts
 
 You can now "Close and Halt" the notebook and then "Quit" the Jupyter Notebook altogether (see instructions on running Jupyter Notebooks).
 
-## 4. Running the dMRI pipeline
-The dMRI pipeline includes 1-4 (5) steps: 
-- ORIG/NEW protocol:
-1. Preparation of dMRI pipeline
-2. dMRI data preprocessing  
-3. Parameter estimation (DTI/DKI/NODDI)
-4. Registration
+# 4. Running the dMRI analysis pipeline
+The dMRI analysis pipeline is divided into two parts 
+1. `dmri_dtidkinoddi_pipeline`
+2. `dmri_tractography_pipeline`  
 
-- NEW protocol: 
-5. Whole-brain probablistic CSD-tractography 
+which have to run after each other (i.e. the `dmri_tractography_pipeline` can only be run if the `dmri_dtidkinoddi_pipeline` has been run).
 
-This is implemented in 2 seperate Jupyter Notebooks 
-- 1-3(4) is covered by `dmri_dtidkinoddi_pipeline.ipynb`
-- 5 is covered by `dmri_tractrophy_pipeline.ipynb`
-
-So, if the subject the subject
+These are implemented in two Jupyeter Notebooks
+1. `dmri_dtidkinoddi_pipeline.ipynb`
+2. `dmri_tractrophy_pipeline.ipynb`
  
-### dmri_dtidkinoddi_pipeline
-This is implemented in Jupyter Notebook `dmri_dtidkinoddi_pipeline.ipynb`
+## The dmri_dtidkinoddi_pipeline
+The `dmri_dtidkinoddi_pipeline` can be run for both ORIG and NEW protocols.
 
-### dmri_tractrophy_pipeline
+The `dmri_dtidkinoddi_pipeline` includes 3(4) steps: 
+1.  Preparation of dMRI pipeline
+2.  dMRI data preprocessing  
+    (NOTE - FSL's TOPUP distortion-correct is only available for the NEW protocol)
+3.  Parameter estimation (DTI/DKI/NODDI) 
+4.  Registration (currently **not** implemented in the notebook)
+
+The `dmri_dtidkinoddi_pipeline` is implemented in the Jupyter Notebook `dmri_dtidkinoddi_pipeline.ipynb`.
+
+## The dmri_tractrophy_pipeline
+The `dmri_tractography_pipeline` can only be run for the NEW protocol and is run after the `dmri_dtidkinoddi_pipeline` (which has to be run with the NEW protocol).
+
+The following scripts are run:
+dmri_response.sh
+dmri_csd.sh
+dmri_5TT_and_registration.sh
+dmri_tractography.sh
+dmri_connectome.sh
+
 This is implemented in Jupyter Notebook `dmri_tractrophy_pipeline.ipynb`

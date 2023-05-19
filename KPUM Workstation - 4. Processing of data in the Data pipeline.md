@@ -233,7 +233,14 @@ The dMRI pipeline includes 1-4 (5) steps:
 - NEW protocol: 
 5. Whole-brain probablistic CSD-tractography 
 
-This is implemented in 2-3 seperate Jupyter Notebooks. 
- `dmri_pipeline.ipynb`
- `dmri_tractrophy_pipeline.ipynb`
+This is implemented in 2 seperate Jupyter Notebooks 
+- 1-3(4) is covered by `dmri_dtidkinoddi_pipeline.ipynb`
+- 5 is covered by `dmri_tractrophy_pipeline.ipynb`
+
+So, if the subject the subject
  
+### dmri_dtidkinoddi_pipeline
+This is implemented in Jupyter Notebook `dmri_dtidkinoddi_pipeline.ipynb`
+
+### dmri_tractrophy_pipeline
+This is implemented in Jupyter Notebook `dmri_tractrophy_pipeline.ipynb`

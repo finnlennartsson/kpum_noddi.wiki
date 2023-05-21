@@ -474,9 +474,15 @@ OUTPUT:
 - Transformations between the diffusion space (`_space-dwi_`) and the anatomical spaces (e.g. T2w space `_space-T2w_`) or atlases  ( saved in `KPUM_NODDI/Data/atlases` - e.g. JHU = `_space-JHU_`) are saved in `derivatives/dMRI_op{OR}np/sub-sID/ses-ssID/xfm`
 - Corresponding anatomical parcellation maps are transformed into diffusion space (`_space-dwi_`) and saved in the folder `derivatives/dMRI_op{OR}np/sub-sID/ses-ssID/dwi/parcellation`
 
-For the analysis anatomical parcellation maps, either generated in the subject's anatomical space or from atlases, are used for dMRI parametric analysis in the study. 
+For the analysis, the anatomical parcellation maps, either generated in the subject's anatomical space or from atlases, are used as regions-of-interest (ROIs) for dMRI parametric analysis in the study and/or as input to the tractography pipeline.
 
-Kentaro's approach have been to use [MRI Studio](https://www.mristudio.org/) to co-register the Trace dMRI-image to the JHU atlas. The parcellation of the JHU atlas has been transformed into dMRI space and used for analysis. This is currently the adapted methodology in KPUM_NODDI.  
+There two different
+
+Kentaro's approach have been to use [MRI Studio](https://www.mristudio.org/) to co-register the Trace dMRI-image to the JHU atlas. The parcellation of the JHU atlas has been transformed into dMRI space and used for analysis. This is currently the adapted methodology in KPUM_NODDI.
+
+dMRI_5TT.sh (run prior)
+
+dMRI_registration.sh
 
 HERE PIC EXAMPLES
 

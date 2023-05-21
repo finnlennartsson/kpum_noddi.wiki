@@ -223,17 +223,16 @@ Remember to save (Ctrl+S) after each time you enter data into the `session_QC.ts
 You can now "Close and Halt" the notebook and then "Quit" the Jupyter Notebook altogether (see instructions on running Jupyter Notebooks).
 
 # 4. Running the dMRI analysis pipeline
-The dMRI analysis pipeline is divided into two parts 
+The dMRI analysis pipeline is divided into three parts 
 1. `dmri_dtidkinoddi_pipeline`
-2. `dmri_tractography_pipeline`  
+2. `dmri_registration`
+3. `dmri_tractography_pipeline`  
 
-which have to run after each other (i.e. the `dmri_tractography_pipeline` can only be run if the `dmri_dtidkinoddi_pipeline` has been run).
+which have to run after each other (i.e. the `dmri_tractography_pipeline` can only be run if the `dmri_dtidkinoddi_pipeline` and `dmri_registration` have been run).
 
-These are implemented in two Jupyeter Notebooks
-1. `dmri_dtidkinoddi_pipeline.ipynb`
-2. `dmri_tractrophy_pipeline.ipynb`
+NOTE - the dmri_registration will in the future be incorporated into `dmri_dtidkinoddi_pipeline`
  
-## The dmri_dtidkinoddi_pipeline
+# The dmri_dtidkinoddi_pipeline
 The `dmri_dtidkinoddi_pipeline` can be run for both ORIG and NEW protocols.
 
 The `dmri_dtidkinoddi_pipeline` includes 3(4) steps: 
@@ -242,16 +241,37 @@ The `dmri_dtidkinoddi_pipeline` includes 3(4) steps:
     (NOTE - FSL's TOPUP distortion-correct is only available for the NEW protocol)
 3.  Parameter estimation (DTI/DKI/NODDI) 
 4.  Registration (currently **not** implemented in the notebook)
+    (NOTE - with new protocol dMRI_5TT is run prior to the actuall registration.)
 
 The `dmri_dtidkinoddi_pipeline` is implemented in the Jupyter Notebook `dmri_dtidkinoddi_pipeline.ipynb`.
 
-## The dmri_tractrophy_pipeline
-The `dmri_tractography_pipeline` can only be run for the NEW protocol and is run after the `dmri_dtidkinoddi_pipeline` (which has to be run with the NEW protocol).
+## Visual Quality Control of output in pipeline
+
+### Preprocess steps
+
+#### Denoising (PCA-denoising)
+Evaluated by checkin the residuals. It should not contain anatomical structures.
+
+However, for ORIG protocol they do  
+
+Here 035/MR1 ORIG protocol
+![image](PICs/Data_Pipeline/QC_dmri_dtidkinoddi_pipeline_-_PCA-residuals.png)   
+probably because of difference between the single b0 and the rest of the b1000:s and b2000:s.
+
+Here 035/MR1 NEW protocol  
+
+#### Gibbs Ringing enoising (PCA-denoising)
+Evaluated by checkin the residuals. It should not contain anatomical structures.
+
+
+
+
+# The dmri_tractrophy_pipeline
+The `dmri_tractography_pipeline` can only be run for the NEW protocol and is run after the `dmri_dtidkinoddi_pipeline` and `dmri_registration` (which has to be run with the NEW protocol).
 
 The following scripts are run:
 dmri_response.sh
 dmri_csd.sh
-dmri_5TT_and_registration.sh
 dmri_tractography.sh
 dmri_connectome.sh
 

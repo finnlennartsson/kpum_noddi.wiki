@@ -155,10 +155,12 @@ FSLOUTPUTTYPE=NIFTI
 if [ -d $codedir ]; then
         echo "Going to $codedir"
         cd $codedir;
-        echo "Make a "hard" pull from github"
-        git fetch
-        git reset --hard HEAD
-        git merge '@{u}'
+        echo "Updating $codedir with latest code from the github-repo https://github.com/finnlennartsson/kpum_noddi.git
+        cd .. #go one level below $codedir
+        rm -rf $codedir
+        git clone https://github.com/finnlennartsson/kpum_noddi.git
+        cd $codedir
+
         echo "Start Jupyter Notebook"
         jupyter-notebook
 else
@@ -166,3 +168,4 @@ else
         cd $HOME;
 fi'
 ```
+

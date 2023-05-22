@@ -44,9 +44,24 @@ git clone https://github.com/finnlennartsson/kpum_noddi.git
 
 The natural place for the cloned `kpum_noddi` repository is, as described above, in the `"studydir"/code`. 
 
-However, on the KPUM WORKSTATION, there is an unresolved problem in using the github within WSL and a mounted external HD. The current workaround is to put the `"codedir"` on the local hard drive in `$HOME/KPUM_NODDI/code/kpum_noddi` (i.e. in `/home/radio/KPUM_NODDI/code/kpum_noddi`).
+However, on the KPUM WORKSTATION, there is an unresolved problem in using the github within WSL and a mounted external HD. The current workaround is to put the `"codedir"` on the local hard drive in `$HOME/KPUM_NODDI/code/kpum_noddi` (i.e. in `/home/radio/KPUM_NODDI/code/kpum_noddi`). 
 
 On Finn's Laptop, the `codedir` is in the usual location in `"studydir"/code`. However, he also has it cloned in `/home/finn/Code/kpum_noddi`
+
+
+If something in the `"$codedir"`is **not** working properly on the KPUM WORKSTATION (e.g. the Jupyter Notebooks are not running correctly), a solution is to delete the `"codedir"` and to clone a fresch copy from the `kpum_noddi` repository.  
+Here are instructions on how to do this:  
+1. Start Ubuntu terminal
+2. In the terminal, navigate $HOME/KPUM_NODDI/code and delete $HOME/KPUM_NODDI/code/kpum_noddi 
+```
+cd $HOME/KPUM_NODDI/code
+cd ..
+rm -rf kpum_noddi
+```
+3. Clone a fresh copy
+```
+git clone https://github.com/finnlennartsson/kpum_noddi.git
+```
 
 # Jupyter Notebooks on the KPUM Workstation
 Data is processed using [Jupyter Notebooks](https://jupyter.org/). The notebooks are located in `"codedir"/kpum_noddi/notebooks`.

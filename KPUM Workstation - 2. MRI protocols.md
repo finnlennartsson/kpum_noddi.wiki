@@ -13,4 +13,4 @@ The NEW protocol allows for
 - improved and more robust DTI/DKI/NODDI estimations thanks to more b0s spread in time (more robust to motion) 
 - distortion correction using FSL's TOPUP + EDDY techniques
  
-HERE PIC OF NEW MRI PROTOCOL 
+![image](PICs/MRI_Protocol/NEW_protocol.png)

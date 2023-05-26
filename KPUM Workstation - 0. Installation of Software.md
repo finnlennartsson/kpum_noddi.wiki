@@ -99,8 +99,11 @@ Installed [ANTs](https://github.com/ANTsX/ANTs) by building from source using [i
 
 Note, the binaries needs to be put into to `$PATH`. Done by adding this to `~/.bashrc` (see below).
 
+### Docker
+[Docker](https://www.docker.com/) is installed following instructions for [installation on Ubuntu](https://docs.docker.com/engine/install/ubuntu/). Make sure that post-installation steps are done so that docker can be [run by non-root users](https://docs.docker.com/engine/install/linux-postinstall/).
+
 ### FSL
-[FSL]() is installed locally using the `fslinstaller.py`. The installer uses its own miniconda (not our kpum_wsl environment).
+[FSL](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/) is installed locally using the `fslinstaller.py`. The installer uses its own miniconda (not our kpum_wsl environment).
 
 For more documentation, see issue https://github.com/finnlennartsson/kpum_noddi/issues/25
 

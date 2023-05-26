@@ -102,14 +102,16 @@ Note, the binaries needs to be put into to `$PATH`. Done by adding this to `~/.b
 ### Docker
 [Docker](https://www.docker.com/) is installed following instructions for [installation on Ubuntu](https://docs.docker.com/engine/install/ubuntu/). Make sure that post-installation steps are done so that docker can be [run by non-root users](https://docs.docker.com/engine/install/linux-postinstall/).
 
-On the KPUM WORKSTATION, the docker daemon does not seem start automatically. It needs to be started manually.
+On the KPUM WORKSTATION and Finn's Laptop, the docker daemon does not seem start automatically when the computer is starts. This is a known issues in WSL2, and googling tells me that there are potential solutions (for starting it automatically). 
+
+However, one simple solution is to start it manually.
 1. Open a Ubuntu terminal
 2. Start the daemon by typing 
 ```
 sudo dockerd
 ```
 The terminal will prompt you for the password for user `radio`.
-3. Open a new Ubuntu terminal and work from this
+3. Open a new Ubuntu terminal and work from this.
 
 ### FSL
 [FSL](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/) is installed locally using the `fslinstaller.py`. The installer uses its own miniconda (not our kpum_wsl environment).

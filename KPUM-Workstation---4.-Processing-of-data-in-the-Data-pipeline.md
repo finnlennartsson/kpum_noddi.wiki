@@ -59,7 +59,7 @@ In the example of `009` and `MR1`
 In the example of `037` and `MR1`
 ![image](PICs/Running_dMRI_Notebooks/dicomdir2sourcedata6b.png)
 
-The book-keeping tsv-file `sourcedata/Subject_Tracker_for_dicomdir2sourcedata.tsv` logs the conversions. The file can be inspected in Excel, or as here in Visual
+The book-keeping tsv-file `sourcedata/Subject_Tracker_for_dicomdir2sourcedata.tsv` logs the conversions. The file can be inspected in Excel, or as here in Visual Studio Code (VSC)
 ![image](PICs/Running_dMRI_Notebooks/dicomdir2sourcedata7.png)
 
 # 2. Conversion of DICOM into NIfTI 
@@ -95,7 +95,7 @@ There is also an overall book-keeping tsv-file `Subject_Tracker_for_sourcedata2n
 Once the subject has gone through QC (next step below), this entry in the TSV-file will change from "Pending" to "Done".
 
 # 3. Visual quality control (QC) of NIfTI data
-Before entering the dMRI analysis pipeline, is a visual quality control (QC) is done of the NIfTI data. This is to spot datasets with (large) image artifacts or motion-corruption and which should not be used for the dMRI analysis pipeline. The QC also notes which dMRI b0-vols from `DKI dir-AP` and `DKI dir-PA` that should be used as PE-revPE pairs for the fieldmaps.
+Before entering the dMRI analysis pipeline, is a visual quality control (QC) is done of the NIfTI data. This is to spot datasets with (large) image artifacts or motion-corruption and which should not be used for the dMRI analysis pipeline. The QC also notes which dMRI b0-vols from `DKI dir-AP` and `DKI dir-PA` that should be used as "dir-AP+dir-PA" pairs for the fieldmaps.
 
 This step is implemented in notebook `visualQC_nifti.ipynb`
 
@@ -230,7 +230,7 @@ The dMRI analysis pipeline is divided into three parts
 
 which have to run after each other (i.e. the `dmri_tractography_pipeline` can only be run if the `dmri_dtidkinoddi_pipeline` and `dmri_registration` have been run).
 
-NOTE - the dmri_registration will in the future be incorporated into `dmri_dtidkinoddi_pipeline`
+NOTE - the `dmri_registration` will in the future be incorporated into `dmri_dtidkinoddi_pipeline`
  
 # The dmri_dtidkinoddi_pipeline
 The `dmri_dtidkinoddi_pipeline` can be run for both ORIG and NEW protocols.
@@ -245,26 +245,73 @@ The `dmri_dtidkinoddi_pipeline` includes 3(4) steps:
 
 The `dmri_dtidkinoddi_pipeline` is implemented in the Jupyter Notebook `dmri_dtidkinoddi_pipeline.ipynb`.
 
-## Visual Quality Control of output in pipeline
+## Visual Quality Control of output in the dmri_dtidkinoddi_pipeline
 
+After having run the `dMRI pipeline` (or its part/s), the output needs to be checked. 
+
+This step is implemented in notebook `visualQC_dmri_dtidkinoddi_pipeline.ipynb`
+
+1. Start the notebook `visualQC_dmri_dtidkinoddi_pipeline.ipynb`
+
+2. Fill in the "USER INPUT" section of the Notebook. 
+
+3. Now, run the Notebook.  
 ### Preprocess steps
 
 #### Denoising (PCA-denoising)
-Evaluated by checkin the residuals. It should not contain anatomical structures.
+Evaluated by checking the residuals. It should not contain anatomical structures (b0 volumes can).
 
-However, for ORIG protocol they do  
+Go through the dMRI volumes ("arrow >"). 
 
-Here 035/MR1 ORIG protocol
-![image](PICs/Data_Pipeline/QC_dmri_dtidkinoddi_pipeline_-_PCA-residuals.png)   
-probably because of difference between the single b0 and the rest of the b1000:s and b2000:s.
+**PICTURE HERE**
 
-Here 035/MR1 NEW protocol  
+#### Gibbs Ringing 
+Evaluated by checking the residuals. It should not contain anatomical structures.
 
-#### Gibbs Ringing enoising (PCA-denoising)
-Evaluated by checkin the residuals. It should not contain anatomical structures.
+Go through the dMRI volumes ("arrow >"). 
 
+**PICTURE HERE**
 
+#### Motion- and Eddy-current correction (ORIG protocol) and susceptibility image distortion correction (NEW protocol)
 
+Check corrected dMRI-data, shell by shell, for residual motion, signal dropout, (excessive) image distortions.
+
+Data is shown shell-by-shell (b0, b1000 and b2000). Go through the dMRI volumes ("arrow >"). 
+
+**PICTURE HERE**
+
+#### Brain mask
+Check the so that brain mask is covering the whole brain but not excessively extends into the extra-axial tissue.
+
+Visualisation of Brain Mask as an ROI-overlay on meanb0-image
+
+**PICTURE HERE**
+
+#### Final output as the meanb0, meanb1000 and meanb2000 maps
+The final preprocessing output (N4-biasfield corrected and B0-intensity normalised) is checked by eye-balling the skull-stripped meanb0, meanb1000 and meanb2000 maps
+
+**PICTURE HERE**
+
+### DTI calculations
+Eye-balling of generated DTI maps (FA, MD, AD, RD, RGB, Trace).
+
+Check for artifacts and/or obvious oddities.
+
+**PICTURE HERE**
+
+### DKI calculations
+Eye-balling of generated DKI maps (AK, RK, MK)
+
+Check for artifacts and/or obvious oddities.
+
+**PICTURE HERE**
+
+### NODDI calculations
+Eye-balling of generated NODDI maps (ICVF, ISOVF, OD)
+
+Check for artifacts and/or obvious oddities.
+
+**PICTURE HERE**
 
 # The dmri_tractrophy_pipeline
 The `dmri_tractography_pipeline` can only be run for the NEW protocol and is run after the `dmri_dtidkinoddi_pipeline` and `dmri_registration` (which has to be run with the NEW protocol).

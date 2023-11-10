@@ -54,7 +54,7 @@ Here are instructions on how to do this:
 1. Start Ubuntu terminal
 2. In the terminal, navigate $HOME/KPUM_NODDI/code and delete $HOME/KPUM_NODDI/code/kpum_noddi 
 ```
-cd $HOME/KPUM_NODDI/code
+cd $HOME/KPUM_NODDI/code/kpum_noddi
 cd ..
 rm -rf kpum_noddi
 ```

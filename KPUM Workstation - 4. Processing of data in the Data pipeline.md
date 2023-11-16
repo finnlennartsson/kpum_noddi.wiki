@@ -25,7 +25,9 @@ Each subject's session data is saved in subfolders with name `sID_ssID_number_Da
 This step is done manually (no notebook).
 
 ## B. Re-organization and anonymization of DICOM data 
-In this step, the raw DICOM data in `KPUM_NODDI/DICOM_KPUM_NODDI/sID_ssID_number_DateMRI` are re-organized and psuedo-anonymized so that folder and file organization and naming becomes "human readable". It is saved in subfolders in `KPUM_NODDI/DICOM_KPUM_NODDI/ses-sID/ses-ssID`.
+**NOTE** - In the below illustrations, /sourcedata is located in /Data and not in /DICOM_KPUM_NODDI. The text is correct.
+
+In this step, the raw DICOM data in `KPUM_NODDI/DICOM_KPUM_NODDI/sID_ssID_number_DateMRI` are re-organized and psuedo-anonymized so that folder and file organization and naming becomes "human readable". It is saved in subfolders in `KPUM_NODDI/DICOM_KPUM_NODDI/sourcedata/ses-sID/ses-ssID`.
 
 This step is implemented in the notebook `dicomdir2sourcedata.ipynb`
 

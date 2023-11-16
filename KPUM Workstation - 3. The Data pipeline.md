@@ -94,11 +94,11 @@ INPUT:
 - DICOM images in `KPUM_NODDI/DICOM_KPUM_NODDI/sID_ssID_number_DateMRI` 
 
 OUTPUT:  
-- Re-organized and pseudo-anonymized DICOM images in `KPUM_NODDI/DICOM_KPUM_NODDI/ses-sID/ses-ssID`
+- Re-organized and pseudo-anonymized DICOM images in `KPUM_NODDI/DICOM_KPUM_NODDI/sourcedata/ses-sID/ses-ssID`
 
 The folder and file organization and naming of the raw DICOM data in `KPUM_NODDI/DICOM_KPUM_NODDI/sID_ssID_number_DateMRI` is typically not "human readable". 
 
-In this step, the raw DICOM data is re-organized and psuedo-anonymized so that the folder and file organization and naming becomes "human readable". They are then saved in subfolder `KPUM_NODDI/DICOM_KPUM_NODDI/ses-sID/ses-ssID`
+In this step, the raw DICOM data is re-organized and psuedo-anonymized so that the folder and file organization and naming becomes "human readable". They are then saved in subfolder `KPUM_NODDI/DICOM_KPUM_NODDI/sourcedata/ses-sID/ses-ssID`
 
 In the example of subject 037 and session MR1 we get:
 

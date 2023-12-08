@@ -31,6 +31,7 @@ Have followed the instructions on https://dev.to/sfpear/miniconda-in-wsl-3642 to
 On Finn's Laptop, installed into $HOME/Software/miniconda3  
 On KPUM Workstation, installed into $HOME/miniconda3
 
+### The `kpum_wsl` Conda environment = the KPUM_NODDI study's Conda environment
 We create a study-specific conda-environment to use for this study
 ```
 # In an WSL terminal, write
@@ -38,6 +39,13 @@ conda create --name kpum_wsl python=3.10
 conda activate kpum_wsl
 ```
 For more documentation, see issue https://github.com/finnlennartsson/kpum_noddi/issues/22
+
+### Updating conda
+You can update conda, including environment, with the command
+```
+# In an Ubuntu terminal, write
+conda update -n base -c defaults conda
+```
 
 ## Software installed within conda
 We install software within the conda environment `kpum_wsl`. Remember to activiate this first (done automatically when running aliases `KPUM_NODDI` and `KPUM_NODDI_JUPYTER`).

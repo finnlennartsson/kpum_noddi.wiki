@@ -69,9 +69,6 @@ Installed [Jupyter](https://jupyter.org/) following instructions for [Jupyter in
 conda install -c anaconda jupyter
 ```
 
-For more documentation, see issue https://github.com/finnlennartsson/kpum_noddi/issues/19
-
-
 ### Python packages
 #### AMICO
 [AMICO](https://github.com/daducci/AMICO) is used for NODDI calculations and installed following [installation instructions](https://github.com/daducci/AMICO/wiki/Installation). AMICO requires the Python-packages [DIPY](dipy.org) (see below and install this before AMICO) and the [SPArse Modeling Software (SPAMS)](http://thoth.inrialpes.fr/people/mairal/spams/). We have already installed DIPY (see below) but not [SPAMS](http://thoth.inrialpes.fr/people/mairal/spams/) which is done following [installation instructions for Linux](http://thoth.inrialpes.fr/people/mairal/spams/downloads.html) making sure to install requirements

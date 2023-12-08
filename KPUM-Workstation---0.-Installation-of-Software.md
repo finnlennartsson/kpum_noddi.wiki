@@ -46,6 +46,7 @@ You can update conda, including environment, with the command
 # In an Ubuntu terminal, write
 conda update -n base -c defaults conda
 ```
+When doing this update, all packages within the conda seem to have been updated as well. These can be individually updated according to instructions below (i.e. using the command `conda update [package]`)
 
 ## Software installed within conda
 We install software within the conda environment `kpum_wsl`. Remember to activiate this first (done automatically when running aliases `KPUM_NODDI` and `KPUM_NODDI_JUPYTER`).

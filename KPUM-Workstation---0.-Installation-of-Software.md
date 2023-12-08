@@ -10,8 +10,8 @@ For more documentation, see issue https://github.com/finnlennartsson/kpum_noddi/
 ## Keep the Ubuntu installation updated
 This is done with the Ubuntu installation in WSL.   
 
-In an Ubuntu terminal
 ```sh
+# In an Ubuntu terminal, write
 sudo apt update
 # make sure the output is OK, then
 sudo apt full-upgrade

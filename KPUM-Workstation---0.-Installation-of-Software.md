@@ -7,6 +7,15 @@ On the KPUM Workstation, the Linux. The username is set to `radio` (i.e. same us
 
 For more documentation, see issue https://github.com/finnlennartsson/kpum_noddi/issues/20
 
+## Keep the Ubuntu installation updated
+This is done with the Ubuntu installation in WSL.   
+
+In an Ubuntu terminal
+```sh
+sudo apt update
+# make sure the output is OK, then
+sudo apt full-upgrade
+```
 ## Use CUDA within WSL
 To make use of CUDA within WSL, follow [instructions from NVIDIA](https://developer.nvidia.com/cuda/wsl). 
 

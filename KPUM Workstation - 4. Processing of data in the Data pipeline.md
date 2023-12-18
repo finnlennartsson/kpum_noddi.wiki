@@ -25,7 +25,7 @@ Each subject's session data is saved in subfolders with name `sID_ssID_number_Da
 This step is done manually (no notebook).
 
 ## B. Re-organization and anonymization of DICOM data 
-**NOTE** - In the illustrations below `/sourcedata` is located in `/Data` and not in `/DICOM_KPUM_NODDI`. The text is correct.
+**NOTE** - In the illustrations below `/sourcedata` is located in `/Data` and not, as it is nowadays, in `/DICOM_KPUM_NODDI`. The text is correct.
 
 In this step, the raw DICOM data in `KPUM_NODDI/DICOM_KPUM_NODDI/sID_ssID_number_DateMRI` are re-organized and psuedo-anonymized so that folder and file organization and naming becomes "human readable". It is saved in subfolders in `KPUM_NODDI/DICOM_KPUM_NODDI/sourcedata/ses-sID/ses-ssID`.
 
@@ -85,19 +85,19 @@ Remember that values entered correctly show up as "red" in the notebook. In this
 
 In cases when multiple DICOM series exists, e.g. re-runs or with `DKI dir-PA` (only "NEW" protocol), then the best DICOM series is chosen. If no DICOM series exist or is good enough, the entry is left "blank".   
 
-It is adviced to visual inspect the DICOMs. Do this with "MRview". See previous sections for how to start "MRview" and view the images using "DICOM import".
+It is adviced to visual inspect the DICOMs. Do this with **MRview**. See previous sections for how to start **MRview** and view the images using "DICOM import".
 
 3. Now, run the Notebook.  
 This will transfer the re-organized and pseudo-anonymized DICOM data in `sourcedata/sub-sID/ses-ssID`-folder into the `nifti/sub-sID/ses-ssID`-folder. The conversion is also logged in a file `sub-sID_ses-ssID_sourcedata2nifti.tsv`-file located in `nifti/sub-sID/ses-ssID`. This is very useful for future reference. The file can be inspected in Excel, or as here in Visual Code for  
 009/MR1  
 ![image](PICs/Data_Pipeline/ipynb_sourcedata2nifti4.png)
 
-There is also an overall book-keeping tsv-file `Subject_Tracker_for_sourcedata2nifti.tsv` located in  `nifti`-folder logs all subjects who have gone through  conversions. Completed conversion a marked as "Done" converted column (column 3) and tagged with "Pending" in QC column (column 4). It is urged to write comments in the comments column (column 5).
+There is also an overall book-keeping tsv-file `Subject_Tracker_for_sourcedata2nifti.tsv` located in  `nifti`-folder that logs all the subjects who have gone through the conversion. A completed conversion a marked as "Done" in the "converted" column (column 3) and tagged with "Pending" in "QC" column (column 4). It is urged to write comments in the comments column (column 5).
 ![image](PICs/Data_Pipeline/ipynb_sourcedata2nifti5.png)
-Once the subject has gone through QC (next step below), this entry in the TSV-file will change from "Pending" to "Done".
+Once the subject has gone through QC (next step below), the the entry in "QC" column (column 5) in the TSV-file will change from "Pending" to "Done".
 
 # 3. Visual quality control (QC) of NIfTI data
-Before entering the dMRI analysis pipeline, is a visual quality control (QC) is done of the NIfTI data. This is to spot datasets with (large) image artifacts or motion-corruption and which should not be used for the dMRI analysis pipeline. The QC also notes which dMRI b0-vols from `DKI dir-AP` and `DKI dir-PA` that should be used as "dir-AP+dir-PA" pairs for the fieldmaps.
+Before entering the dMRI analysis pipeline, a visual quality control (QC) is done of the NIfTI data. This is to spot datasets with (large) image artifacts or motion-corruption and which should not be used for the dMRI analysis pipeline. The QC also notes which dMRI b0-vols from `DKI dir-AP` and `DKI dir-PA` that should be used as "dir-AP+dir-PA" pairs for the fieldmaps.
 
 This step is implemented in notebook `visualQC_nifti.ipynb`
 
@@ -108,7 +108,7 @@ This step is implemented in notebook `visualQC_nifti.ipynb`
 ![image](PICs/Data_Pipeline/ipynb_visualQC.png)
 
 3. Now, run the Notebook.  
-This routine will first create a `session_QC.tsv`-file (located in `nifti/sub-sID/ses-ssID`), then, in sequence, launch MRview to inspect these image files.   
+This routine will first create a `session_QC.tsv`-file (located in `nifti/sub-sID/ses-ssID`), then, in sequence, launch **MRview** to inspect these image files.   
 While doing QC of image files, edit the `session_QC.tsv`-file in Excel and save frequently by using shorthand command "Ctrl+S".
 
 In the following example we will do visual QC of subject `035` and session `MR1`.
@@ -124,13 +124,13 @@ This generates an "empty" `session_QC.tsv`-file in `nifti/sub-035/ses-MR1`. Open
 Now follow the QC-procedure from the notebook output
 ![image](PICs/Data_Pipeline/ipynb_visualQC2.png)
 
-So, the output states visual QC is started for `nifti/sub-035/ses-MR1`, a  `session_QC.tsv` has been created (i.e. the file you have just opened) and that the first file `anat/sub-035_ses-MR1_acq-mprage_T1w.nii` is ready for inspection in the MRview window that is launched
+So, the output states visual QC is started for `nifti/sub-035/ses-MR1`, a `session_QC.tsv`-file has been created (i.e. the file you have just opened) and that the first file `anat/sub-035_ses-MR1_acq-mprage_T1w.nii` is ready for inspection in the **MRview** window that is launched
 
 ![image](PICs/Data_Pipeline/ipynb_visualQC3.png)
-Inspect this image. In this case we see that there is large and severe signal drop-outs in the lateral aspects of both temporal lobes. This poor quality is note good for further analysis. Enter "0" in column "qc_pass_fail"
+Inspect this image. In this case we see that there is large and severe signal drop-outs in the lateral aspects of both temporal lobes. This poor quality is not good for further analysis. Enter "0" in column "qc_pass_fail"
 ![image](PICs/Data_Pipeline/ipynb_visualQC4.png)
 
-Now, quit MRview (via the "File" tab or using keyboard shortcommand Ctrl+Q). 
+Now, quit **MRview** (via the "File" tab or using keyboard shortcommand Ctrl+Q). 
 
 Then the notebook output anounces that the next image (`anat/sub-035_ses-MR1_acq-mcrib_T2w.nii`) is ready 
 ![image](PICs/Data_Pipeline/ipynb_visualQC5.png)
@@ -145,7 +145,7 @@ Then the notebook output anounces that the next image (`anat/sub-035_ses-MR1_acq
 ![image](PICs/Data_Pipeline/ipynb_visualQC5.png)
 to inspect in MRview
 ![image](PICs/Data_Pipeline/ipynb_visualQC6.png)
-This MCRIB image is of good quality (make sure to inspect this carefully in sagittal view to see motion between the interleaved slice-stacks). 
+This MCRIB image is of good quality (make sure to inspect it carefully in the sagittal view to see motion between the interleaved slice-stacks). 
 Enter "1" in column "qc_pass_fail"
 ![image](PICs/Data_Pipeline/ipynb_visualQC7.png)
 Quit MRview
@@ -166,7 +166,13 @@ The info in the notebook now says
 9 dwi/sub-035_ses-MR1_dir-AP_dwi.nii
 b-values 0 1000 2000 with dMRI-volumes 7 24 48
 ```
-This states that we have in an `DKI dir-AP` aquisition with 7b0, 24b1000 and 48b2000 (i.e. NEW protocol with a total of 79-direction). It is a good check to sum up the volumes so that they equal the expected number of directions (73-dir and 79-dir for ORIG and NEW protocol respectively). 
+This states that we have in an `DKI dir-AP` aquisition with 7b0, 24b1000 and 48b2000.  
+
+NOTE - The difference between the NEW and OLD protocols are the number of b0:s.
+- the **NEW** protocol has **79**-direction: **7b0**, 24b1000 and 48b2000. 
+- the **OLD** protocol has **73**-direction: **1b0**, 24b1000 and 48b2000. 
+
+It is a good check to sum up the volumes so that they equal the expected number of directions: 73-dir and 79-dir for ORIG and NEW protocol respectively. 
 
 The output in the notebook further states that we will start to inspect the b0 volumes, and writes out their volume indices:
 ```

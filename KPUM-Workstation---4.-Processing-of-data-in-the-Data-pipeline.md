@@ -215,7 +215,7 @@ The final image to inspect is, as the notebook tells us,`fmap/sub-035_ses-MR1_di
 
 ![image](PICs/Data_Pipeline/visualQC_b0PA_0000.png)
 ![image](PICs/Data_Pipeline/visualQC_b0PA_0001.png)  
-(NOTE - Press ESC to autowindow in MRview)
+(NOTE - Press ESC to autowindow in MRview)  
 ![image](PICs/Data_Pipeline/visualQC_b0PA_0003.png)
 
 Here you should be pick the first good b0 out of the two. These have volume indices 0 and 1. Here the 1st b0 has an alternating signal intensity pattern in the slice stack (look in sagittal and coronal views). The second b0 is good quality. 

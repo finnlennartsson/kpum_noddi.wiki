@@ -5,7 +5,7 @@ The study started using the ORIG protocol. It is a clinical protocol with an add
 ## The NEW study MRI protocol
 From participant with subject ID=035, the ORIG protocol was modified by adding 
 - a hi-res T2w sequence ("MCRIB") 
-- 6 b0 volumes interspersed into the DKI sequence 
+- 7 b0 volumes interspersed into the DKI sequence (positions 0,14,25,39,50,64,76)
 - adding a short sequence with 2 b0 volumes with reversed gradient-polarity (dir-PA)  
 
 The NEW protocol allows for 

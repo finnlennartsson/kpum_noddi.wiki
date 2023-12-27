@@ -142,6 +142,12 @@ The terminal will prompt you for the password for user `radio`.
 
 For more documentation, see issue https://github.com/finnlennartsson/kpum_noddi/issues/25
 
+To update FSL, run the update procedures in the `$FSLDIR/bin/update_fsl_release`
+```sh
+# In an ubuntu terminal write
+$FSLDIR/bin/update_fsl_release
+```
+
 ### MRTrix3
 Installed [MRTrix3](mrtrix.org) by building from source and following instructions for [building MRtrix3 from source](https://mrtrix.readthedocs.io/en/latest/installation/build_from_source.html)  
 

@@ -214,7 +214,7 @@ Remember that for the ORIG protocol, the `DKI dir-AP` only contains 1 b0 and it 
 The final image to inspect is, as the notebook tells us,`fmap/sub-035_ses-MR1_dir-PA_epi.nii`. This is the "DKI dir-PA" that we only have in the NEW protocol and which is an acquisition with 2 b0:s followed by 1 b1000. However, we are only interested in the b0:s and to find a matching b0 for the one we picked out from "DKI dir-AP". The images are launched in MRview. The volumes can be viewed by stepping through with "arrow >"
 
 ![image](PICs/Data_Pipeline/visualQC_b0PA_0000.png)
-![image](PICs/Data_Pipeline/visualQC_b0PA_0001.png)
+![image](PICs/Data_Pipeline/visualQC_b0PA_0001.png)  
 (NOTE - Press ESC to autowindow in MRview)
 ![image](PICs/Data_Pipeline/visualQC_b0PA_0003.png)
 

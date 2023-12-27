@@ -8,9 +8,10 @@ From participant with subject ID=035, the ORIG protocol was modified by adding
 - 7 b0 volumes interspersed into the DKI sequence (positions 0,14,25,39,50,64,76)
 - adding a short sequence with 2 b0 volumes with reversed gradient-polarity (dir-PA)  
 
+![image](PICs/MRI_Protocol/NEW_protocol.png)
+
 The NEW protocol allows for 
 - sMRI analysis (including seqmenttion and anatomical parcellation)
 - improved and more robust DTI/DKI/NODDI estimations thanks to more b0s spread in time (more robust to motion) 
 - distortion correction using FSL's TOPUP + EDDY techniques
- 
-![image](PICs/MRI_Protocol/NEW_protocol.png)
+

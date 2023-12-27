@@ -147,6 +147,11 @@ To update FSL, run the update procedures in the `$FSLDIR/bin/update_fsl_release`
 # In an ubuntu terminal write
 $FSLDIR/bin/update_fsl_release
 ```
+To update a specific FSL package, then write
+```sh
+# In an ubuntu terminal write for the specific package (here an example with eddy_qc)
+$FSLDIR/bin/update_fsl_package -u fsl-eddy_qc
+```
 
 ### MRTrix3
 Installed [MRTrix3](mrtrix.org) by building from source and following instructions for [building MRtrix3 from source](https://mrtrix.readthedocs.io/en/latest/installation/build_from_source.html)  

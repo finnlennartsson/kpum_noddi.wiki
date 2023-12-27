@@ -16,6 +16,13 @@ sudo apt update
 # make sure the output is OK, then
 sudo apt full-upgrade
 ```
+If this does not work (`sudo apt update` gives error messages) try with
+```sh
+# In an Ubuntu terminal, write
+sudo apt clean && sudo apt autoclean
+sudo apt update --fix-missing
+sudo apt upgrade
+```
 ## Use CUDA within WSL
 To make use of CUDA within WSL, follow [instructions from NVIDIA](https://developer.nvidia.com/cuda/wsl). 
 
@@ -46,7 +53,9 @@ You can update conda, including environment, with the command
 # In an Ubuntu terminal, write
 conda update -n base -c defaults conda
 ```
-When doing this update, all packages within the conda seem to have been updated as well. These can be individually updated according to instructions below (i.e. using the command `conda update [package]`)
+When doing this update, all packages within the conda seem to have been updated as well. 
+
+However, this is not the case for all packages. E.g. if the package itself has been updated by developers and only the new version will work with the updated conda. This pacakge can then be individually updated according to instructions below (i.e. using the command `conda update [package]`).
 
 ## Software installed within conda
 We install software within the conda environment `kpum_wsl`. Remember to activiate this first (done automatically when running aliases `KPUM_NODDI` and `KPUM_NODDI_JUPYTER`).

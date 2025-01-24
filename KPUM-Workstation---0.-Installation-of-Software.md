@@ -117,11 +117,14 @@ conda install -c conda-forge pydicom
 ```
 
 ## Software installed outside of conda
+External software within the WSL environment on the KPUM WORKSTATION is installed in `$HOME/software`.
 
 ### ANTs
-Installed [ANTs](https://github.com/ANTsX/ANTs) by building from source using [installation instructions from building from source on github](https://github.com/ANTsX/ANTs/wiki/Compiling-ANTs-on-Linux-and-Mac-OS).Installation was done using the [antsInstallExample](https://github.com/cookpa/antsInstallExample)  
-
+Installed [ANTs](https://github.com/ANTsX/ANTs) into `$HOME/software/ANTs` by building from source using [installation instructions from building from source on github](https://github.com/ANTsX/ANTs/wiki/Compiling-ANTs-on-Linux-and-Mac-OS).Installation was done using the [antsInstallExample](https://github.com/cookpa/antsInstallExample)
+ 
 Note, the binaries needs to be put into to `$PATH`. Done by adding this to `~/.bashrc` (see below).
+
+For more documentation, see issue https://github.com/finnlennartsson/kpum_noddi/issues/24
 
 ### Docker
 [Docker](https://www.docker.com/) is installed following instructions for [installation on Ubuntu](https://docs.docker.com/engine/install/ubuntu/). Make sure that post-installation steps are done so that docker can be [run by non-root users](https://docs.docker.com/engine/install/linux-postinstall/).
@@ -138,7 +141,7 @@ The terminal will prompt you for the password for user `radio`.
 3. Open a new Ubuntu terminal and work from this.
 
 ### FSL
-[FSL](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/) is installed locally using the `fslinstaller.py`. The installer uses its own miniconda (not our kpum_wsl environment).
+[FSL](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/) is installed locally into `$HOME/software/fsl` using the `fslinstaller.py`. The installer uses its own miniconda (not our kpum_wsl environment).
 
 For more documentation, see issue https://github.com/finnlennartsson/kpum_noddi/issues/25
 
@@ -154,7 +157,7 @@ $FSLDIR/bin/update_fsl_package -u fsl-eddy_qc
 ```
 
 ### MRTrix3
-Installed [MRTrix3](mrtrix.org) by building from source and following instructions for [building MRtrix3 from source](https://mrtrix.readthedocs.io/en/latest/installation/build_from_source.html)  
+Installed [MRTrix3](mrtrix.org) into `$HOME/software/mrtrix3` by building from source and following instructions for [building MRtrix3 from source](https://mrtrix.readthedocs.io/en/latest/installation/build_from_source.html)  
 
 
 ## Setup us Linux terminal environment on the KPUM WORKSTATION

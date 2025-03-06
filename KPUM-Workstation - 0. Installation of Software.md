@@ -159,6 +159,27 @@ $FSLDIR/bin/update_fsl_package -u fsl-eddy_qc
 ### MRTrix3
 Installed [MRTrix3](mrtrix.org) into `$HOME/software/mrtrix3` by building from source and following instructions for [building MRtrix3 from source](https://mrtrix.readthedocs.io/en/latest/installation/build_from_source.html)  
 
+### OpenMAP-Di
+Installed [OpenMAP-Di](https://github.com/OishiLab/OpenMAP-Di) following [installation instructions](https://github.com/OishiLab/OpenMAP-Di?tab=readme-ov-file#installation-instructions) with the exception that the installation is done within the `kpum_wsl` conda environment.
+
+The specific instructions are:  
+1. Activate the kpum_wsl conda environment
+```
+conda activate kpum_wsl
+```
+2. Clone repository into ~/software
+```
+cd $HOME/software
+git clone https://github.com/OishiLab/OpenMAP-Di.git
+cd OpenMAP-Di
+```
+3. Install required Python libraries
+```
+pip install -r requirements.txt
+```
+4. Download the pre-trained model using this link. [Link of pretraind model!](https://forms.office.com/Pages/ResponsePage.aspx?id=OPSkn-axO0eAP4b4rt8N7Iz6VabmlEBIhG4j3FiMk75UNkxFRk5IRkY3MjJaNU9POUZBNlNQRzUxVy4u)  
+The pretrained model should be placed the `OpenMAP-Di` folder
+![image](PICs/Installation/openmap-di_pretrained_model.png)
 
 ## Setup us Linux terminal environment on the KPUM WORKSTATION
 ### ~/.bashrc

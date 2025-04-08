@@ -322,6 +322,20 @@ Check for artifacts and/or obvious oddities.
 
 **PICTURE HERE**
 
+## Analysis of dmri_dtidkinoddi_pipeline
+The analysis is run through the `dmri_dtidkinoddi_analysis` notebook.
+
+![image](PICs/Data_Pipeline/dmri_dtidkinoddi_analysis_1.png)  
+
+The clinical data file is defined is defined in the line `clinicaldata` (here NODDI_Clinical_Information_FL_suggestion_20250326.xlsx) and the file must be located in `$studydir/clinicaldata`
+
+The different cells of the notebook are excuted and the output can be viewed.
+
+E.g. Cell with printing of demographic data
+![image](PICs/Data_Pipeline/dmri_dtidkinoddi_analysis_printdemographics_1.png)
+and its output
+![image](PICs/Data_Pipeline/dmri_dtidkinoddi_analysis_printdemographics_2.png)  
+
 # The dmri_tractrophy_pipeline
 The `dmri_tractography_pipeline` can only be run for the NEW protocol and is run after the `dmri_dtidkinoddi_pipeline` and `dmri_registration` (which has to be run with the NEW protocol).
 

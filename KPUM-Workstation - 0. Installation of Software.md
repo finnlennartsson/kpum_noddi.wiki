@@ -105,6 +105,16 @@ conda install -c conda-forge dipy
 ```
 conda install -c conda-forge glob2
 ```
+#### NUMPY
+[numpy](https://numpy.org/) following [suggestions for conda](https://anaconda.org/conda-forge/numpy) 
+```
+conda install -c conda-forge::numpy
+```
+#### OPENPYXL
+[openpyxl](https://openpyxl.readthedocs.io/en/stable/) following [suggestions for conda](https://anaconda.org/conda-forge/openpyxl) 
+```
+conda install conda-forge::openpyxl
+```
 #### PANDAS
 [pandas](https://pandas.pydata.org/) following [suggestions for conda](https://anaconda.org/conda-forge/pandas) 
 ```

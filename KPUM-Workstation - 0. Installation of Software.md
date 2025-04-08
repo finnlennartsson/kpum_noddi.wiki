@@ -105,15 +105,28 @@ conda install -c conda-forge dipy
 ```
 conda install -c conda-forge glob2
 ```
+#### IPYKERNEL 
+[ipykernel](https://pypi.org/project/ipykernel/) following [suggestions for pip](https://pypi.org/project/ipykernel/)  
+```
+pip install ipykernel
+```
 #### NUMPY
 [numpy](https://numpy.org/) following [suggestions for conda](https://anaconda.org/conda-forge/numpy) 
 ```
 conda install -c conda-forge::numpy
 ```
+or use `pip` if `conda` is taking forever
+```
+pip install numpy
+```
 #### OPENPYXL
 [openpyxl](https://openpyxl.readthedocs.io/en/stable/) following [suggestions for conda](https://anaconda.org/conda-forge/openpyxl) 
 ```
 conda install conda-forge::openpyxl
+```
+or use `pip` if `conda` is taking forever
+```
+pip install openpyxl
 ```
 #### PANDAS
 [pandas](https://pandas.pydata.org/) following [suggestions for conda](https://anaconda.org/conda-forge/pandas) 
